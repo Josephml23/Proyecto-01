@@ -1,0 +1,92 @@
+[
+  {
+    "id": "demo-carey",
+    "nombre": "Carey Rectangular",
+    "marca": "Norte Eyewear",
+    "categoria": "oftalmica",
+    "publico": "unisex",
+    "descripcion": "Acetato carey de perfil medio. Varillas con bisagra flex, admite lunas progresivas.",
+    "visible": true,
+    "imagenes": [
+      "/uploads/demo-carey-1.jpg",
+      "/uploads/demo-carey-2.jpg"
+    ],
+    "creado": "2026-10-17T18:15:47.672Z",
+    "demo": true
+  },
+  {
+    "id": "demo-petroleo",
+    "nombre": "Azul Petróleo",
+    "marca": "Norte Eyewear",
+    "categoria": "oftalmica",
+    "publico": "unisex",
+    "descripcion": "Acetato translúcido azul petróleo, frente rectangular y puente cómodo para uso diario.",
+    "visible": true,
+    "imagenes": [
+      "/uploads/demo-petroleo-1.jpg",
+      "/uploads/demo-petroleo-2.jpg"
+    ],
+    "creado": "2026-10-17T18:15:47.672Z",
+    "demo": true
+  },
+  {
+    "id": "demo-dorada",
+    "nombre": "Redonda Dorada",
+    "marca": "Lumen",
+    "categoria": "lectura",
+    "publico": "mujer",
+    "descripcion": "Metal dorado ultraliviano con terminales carey. Ideal para lectura y lunas delgadas.",
+    "visible": true,
+    "imagenes": [
+      "/uploads/demo-dorada-1.jpg",
+      "/uploads/demo-dorada-2.jpg"
+    ],
+    "creado": "2026-10-17T18:15:47.672Z",
+    "demo": true
+  },
+  {
+    "id": "demo-aviador",
+    "nombre": "Aviador Clásico",
+    "marca": "Ruta Sol",
+    "categoria": "sol",
+    "publico": "hombre",
+    "descripcion": "Metal plateado con lunas verdes polarizadas y protección UV400.",
+    "visible": true,
+    "imagenes": [
+      "/uploads/demo-aviador-1.jpg",
+      "/uploads/demo-aviador-2.jpg"
+    ],
+    "creado": "2026-10-17T18:15:47.672Z",
+    "demo": true
+  },
+  {
+    "id": "demo-redondo",
+    "nombre": "Redondo Negro",
+    "marca": "Ruta Sol",
+    "categoria": "sol",
+    "publico": "unisex",
+    "descripcion": "Frente redondo en metal oscuro con protectores laterales. Lunas grises UV400.",
+    "visible": true,
+    "imagenes": [
+      "/uploads/demo-redondo-1.jpg",
+      "/uploads/demo-redondo-2.jpg"
+    ],
+    "creado": "2026-10-17T18:15:47.672Z",
+    "demo": true
+  },
+  {
+    "id": "demo-deportiva",
+    "nombre": "Envolvente Sport",
+    "marca": "Andes Active",
+    "categoria": "deportiva",
+    "publico": "unisex",
+    "descripcion": "Montura envolvente de nylon flexible para ciclismo y trekking, lunas espejadas.",
+    "visible": true,
+    "imagenes": [
+      "/uploads/demo-deportiva-1.jpg",
+      "/uploads/demo-deportiva-2.jpg"
+    ],
+    "creado": "2026-10-17T18:15:47.672Z",
+    "demo": true
+  }
+]

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de cookies · Óptica Azul</title>
+  <meta name="description" content="Qué cookies y almacenamiento usa la página de Óptica Azul y cómo puedes elegir.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/icono.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/reporte-errores.js"></script>
+</head>
+<body class="bg-paper text-ink font-text antialiased">
+  <header class="legal-cabecera">
+    <a href="./" class="cabecera-logo" aria-label="Óptica Azul, volver al inicio">
+      <img src="img/logo-optica-azul.png" width="720" height="370" alt="Óptica Azul">
+    </a>
+    <a class="boton boton-oscuro" href="./">Volver al inicio</a>
+  </header>
+
+  <main class="legal">
+    <h1 class="legal-titulo">Política de cookies</h1>
+    <p class="legal-fecha">Última actualización: 24 de octubre de 2026</p>
+
+    <p>Las cookies son pequeños archivos que una página guarda en tu navegador. Nuestra página usa muy pocas, y <strong>ninguna de publicidad ni de seguimiento</strong>.</p>
+
+    <h2>1. Necesarias (siempre activas)</h2>
+    <div class="legal-tabla-envoltura">
+      <table class="legal-tabla">
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Para qué sirve</th><th scope="col">Duración</th></tr></thead>
+        <tbody>
+          <tr><td><code>oa_cookies</code> (almacenamiento local)</td><td>Recuerda tu elección sobre el mapa de Google para no volver a preguntarte.</td><td>Hasta que la borres</td></tr>
+          <tr><td><code>oa_sesion</code></td><td>Mantiene abierta la sesión del personal en el panel de gerencia. Los visitantes no la reciben.</td><td>8 horas</td></tr>
+          <tr><td><code>oa_dev</code></td><td>Mantiene abierta la sesión del programador en su panel. Los visitantes no la reciben.</td><td>4 horas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Estas cookies son técnicas: sin ellas la página o los paneles internos no funcionarían. No requieren tu consentimiento.</p>
+
+    <h2>2. De terceros (solo si las aceptas)</h2>
+    <div class="legal-tabla-envoltura">
+      <table class="legal-tabla">
+        <thead><tr><th scope="col">Servicio</th><th scope="col">Para qué sirve</th><th scope="col">Más información</th></tr></thead>
+        <tbody>
+          <tr><td>Google Maps</td><td>Mostrar el mapa interactivo con nuestra ubicación. Google puede guardar sus propias cookies cuando el mapa se carga.</td><td><a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">Cookies de Google</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Mientras no aceptes, el mapa no se carga y en su lugar ves un enlace para abrir la ubicación en Google Maps.</p>
+
+    <h2>3. Cómo cambiar tu elección</h2>
+    <p>Puedes cambiarla cuando quieras:</p>
+    <p><button type="button" class="boton boton-principal" data-configurar-cookies>Configurar cookies</button></p>
+    <p>También puedes borrar o bloquear las cookies desde la configuración de tu navegador.</p>
+
+    <h2>4. Más información</h2>
+    <p>Para saber cómo tratamos los datos, revisa nuestra <a href="privacidad">política de privacidad</a>.</p>
+  </main>
+
+  <footer class="legal-pie">
+    <p>© <span id="anio">2026</span> Óptica Azul · <a href="privacidad">Privacidad</a> · <a href="cookies">Cookies</a></p>
+  </footer>
+
+  <div class="aviso-cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos solo lo necesario para que la página funcione. El <strong>mapa de Google</strong> puede guardar cookies de Google si lo activas. <a href="cookies">Saber más</a></p>
+    <div class="aviso-cookies-acciones">
+      <button type="button" class="boton boton-principal" data-cookies="aceptar">Aceptar el mapa</button>
+      <button type="button" class="boton-menu" data-cookies="rechazar">Solo necesarias</button>
+    </div>
+  </div>
+  <script src="js/config.js" defer></script>
+  <script src="js/legal.js" defer></script>
+  <script src="js/consentimiento.js" defer></script>
+</body>
+</html>

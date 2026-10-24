@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de gerencia · Óptica Azul</title>
+  <meta name="theme-color" content="#0B192C">
+  <link rel="icon" href="img/icono.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/reporte-errores.js"></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin bg-niebla text-ink font-text antialiased">
+
+  <!-- Acceso -->
+  <section id="vista-login" class="login" aria-label="Acceso al panel" hidden>
+    <form id="form-login" class="login-caja" novalidate>
+      <img src="img/logo-completo.png" width="753" height="594" alt="Óptica Azul, tus ojos son mucho más de lo que ven" class="login-logo">
+      <h1 class="admin-titulo">Panel de gerencia</h1>
+      <p class="admin-nota">Entra con la contraseña de la tienda para cargar y ordenar el catálogo.</p>
+      <label class="campo">
+        <span>Contraseña</span>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="campo-error" role="alert"></p>
+      <button class="boton boton-principal w-full justify-center" type="submit">Entrar</button>
+      <a class="admin-volver" href="./">Volver al sitio</a>
+    </form>
+  </section>
+
+  <!-- Cambio de contraseña -->
+  <section id="vista-clave" class="login" aria-label="Cambiar contraseña" hidden>
+    <form id="form-clave" class="login-caja" novalidate>
+      <img src="img/logo-completo.png" width="753" height="594" alt="" class="login-logo">
+      <h1 class="admin-titulo">Cambiar contraseña</h1>
+      <p class="admin-nota" id="clave-nota">Escribe tu contraseña actual y la nueva.</p>
+      <label class="campo">
+        <span>Contraseña actual</span>
+        <input id="clave-actual" type="password" autocomplete="current-password" required>
+      </label>
+      <label class="campo">
+        <span>Nueva contraseña <em>mínimo 10, con letras y números</em></span>
+        <input id="clave-nueva" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      <label class="campo">
+        <span>Repite la nueva contraseña</span>
+        <input id="clave-repetir" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      <p id="clave-error" class="campo-error" role="alert"></p>
+      <button class="boton boton-principal w-full justify-center" type="submit">Guardar contraseña</button>
+      <button class="admin-volver" id="clave-cancelar" type="button" hidden>Cancelar</button>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div id="vista-panel" hidden>
+    <header class="admin-barra">
+      <a href="./" class="admin-marca" aria-label="Ir al sitio de Óptica Azul">
+        <img src="img/logo-optica-azul.png" width="720" height="370" alt="Óptica Azul">
+      </a>
+      <p class="admin-barra-titulo">Panel de gerencia</p>
+      <div class="admin-barra-acciones">
+        <a href="./?intro=0" target="_blank" rel="noopener">Ver sitio</a>
+        <button id="cambiar-clave" type="button" class="boton-menu">Contraseña</button>
+        <button id="salir" type="button" class="boton-menu">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="admin-rejilla">
+      <section class="admin-panel" aria-labelledby="titulo-form">
+        <h2 id="titulo-form" class="admin-subtitulo">Nuevo modelo</h2>
+        <p class="admin-nota" id="form-nota">Completa los datos y sube al menos una foto. Aparecerá en «Nuevos Ingresos» al publicar.</p>
+
+        <form id="form-modelo" class="admin-form" novalidate>
+          <div class="admin-dos">
+            <label class="campo">
+              <span>Nombre del modelo</span>
+              <input name="nombre" type="text" maxlength="80" required placeholder="Ej. Carey Rectangular…" autocomplete="off">
+            </label>
+            <label class="campo">
+              <span>Marca</span>
+              <input name="marca" type="text" maxlength="60" required placeholder="Ej. Ray-Ban…" autocomplete="off">
+            </label>
+          </div>
+          <div class="admin-dos">
+            <label class="campo">
+              <span>Categoría</span>
+              <select name="categoria" required>
+                <option value="">Elige una</option>
+                <option value="oftalmica">Montura oftálmica</option>
+                <option value="sol">Gafas de sol</option>
+                <option value="deportiva">Deportiva</option>
+                <option value="lectura">Lectura</option>
+              </select>
+            </label>
+            <label class="campo">
+              <span>Para</span>
+              <select name="publico">
+                <option value="unisex">Unisex</option>
+                <option value="mujer">Mujer</option>
+                <option value="hombre">Hombre</option>
+                <option value="infantil">Niños</option>
+              </select>
+            </label>
+          </div>
+          <label class="campo">
+            <span>Descripción <em id="cuenta-desc">0 / 400</em></span>
+            <textarea name="descripcion" rows="3" maxlength="400" placeholder="Material, color, medidas o lo que la hace especial…" autocomplete="off"></textarea>
+          </label>
+
+          <div class="galeria-admin">
+            <p class="zona-titulo">Fotos <em id="fotos-cuenta">0 de 8 · la primera es la principal</em></p>
+            <ul id="fotos-lista" class="fotos-lista"></ul>
+            <label class="zona-caja zona-agregar" id="zona-agregar">
+              <input id="fotos-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
+              <span class="zona-texto">Arrastra aquí una o varias fotos o <u>elígelas</u><br><small>De frente, de costado, puesta en un rostro, el estuche…</small></span>
+            </label>
+          </div>
+
+          <label class="interruptor">
+            <input name="visible" type="checkbox" checked>
+            <span>Mostrar en el catálogo apenas se guarde</span>
+          </label>
+
+          <p id="form-error" class="campo-error" role="alert"></p>
+          <div class="admin-form-acciones">
+            <button id="guardar" class="boton boton-principal" type="submit">Publicar modelo</button>
+            <button id="cancelar-edicion" class="boton-menu" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="titulo-lista">
+        <div class="admin-lista-cabeza">
+          <h2 id="titulo-lista" class="admin-subtitulo">Catálogo</h2>
+          <p id="lista-cuenta" class="admin-nota"></p>
+        </div>
+        <div class="admin-lista-filtros">
+          <label class="campo campo-buscar">
+            <span class="sr-only">Buscar modelo</span>
+            <input id="buscar" name="buscar" type="search" placeholder="Buscar por modelo o marca…" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="filtros-admin" role="group" aria-label="Mostrar">
+            <button type="button" class="filtro" data-estado="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filtro" data-estado="visible" aria-pressed="false">Visibles</button>
+            <button type="button" class="filtro" data-estado="oculto" aria-pressed="false">Ocultos</button>
+          </div>
+        </div>
+        <ul id="lista" class="admin-lista" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirmar" class="dialogo" aria-labelledby="confirmar-titulo">
+    <form method="dialog">
+      <h2 id="confirmar-titulo" class="admin-subtitulo">¿Eliminar este modelo?</h2>
+      <p id="confirmar-texto" class="admin-nota"></p>
+      <div class="admin-form-acciones">
+        <button value="si" class="boton boton-peligro">Eliminar</button>
+        <button value="no" class="boton-menu" autofocus>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

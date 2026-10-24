@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel del programador · Óptica Azul</title>
+  <meta name="theme-color" content="#0B192C">
+  <link rel="icon" href="img/icono.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/reporte-errores.js"></script>
+  <script src="js/programador.js" defer></script>
+</head>
+<body class="admin dev bg-niebla text-ink font-text antialiased">
+
+  <!-- Acceso -->
+  <section id="vista-login" class="login" aria-label="Acceso al panel del programador" hidden>
+    <form id="form-login" class="login-caja" novalidate>
+      <p class="dev-sello">Programador</p>
+      <h1 class="admin-titulo">Panel del programador</h1>
+      <p class="admin-nota">Fallas, registro de actividad y estado del sitio. Es distinto del panel de gerencia.</p>
+      <label class="campo">
+        <span>Contraseña</span>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="campo-error" role="alert"></p>
+      <button class="boton boton-principal w-full justify-center" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Cambio de contraseña -->
+  <section id="vista-clave" class="login" aria-label="Cambiar contraseña" hidden>
+    <form id="form-clave" class="login-caja" novalidate>
+      <h1 class="admin-titulo">Cambiar contraseña</h1>
+      <p class="admin-nota" id="clave-nota">Escribe tu contraseña actual y la nueva.</p>
+      <label class="campo">
+        <span>Contraseña actual</span>
+        <input id="clave-actual" type="password" autocomplete="current-password" required>
+      </label>
+      <label class="campo">
+        <span>Nueva contraseña <em>mínimo 10, con letras y números</em></span>
+        <input id="clave-nueva" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      <label class="campo">
+        <span>Repite la nueva contraseña</span>
+        <input id="clave-repetir" type="password" autocomplete="new-password" minlength="10" required>
+      </label>
+      <p id="clave-error" class="campo-error" role="alert"></p>
+      <button class="boton boton-principal w-full justify-center" type="submit">Guardar contraseña</button>
+      <button class="admin-volver" id="clave-cancelar" type="button" hidden>Cancelar</button>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div id="vista-panel" hidden>
+    <header class="admin-barra">
+      <p class="dev-marca">Óptica Azul <span>· programador</span></p>
+      <p class="dev-version" id="version"></p>
+      <div class="admin-barra-acciones">
+        <label class="dev-auto"><input type="checkbox" id="auto" checked> Actualizar cada 15 s</label>
+        <button id="cambiar-clave" type="button" class="boton-menu">Contraseña</button>
+        <button id="salir" type="button" class="boton-menu">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <main class="dev-rejilla">
+      <section class="admin-panel dev-estado" aria-labelledby="t-estado">
+        <h2 id="t-estado" class="admin-subtitulo">Estado del sitio</h2>
+        <p class="dev-salud" id="salud" aria-live="polite">Cargando…</p>
+        <dl class="dev-datos" id="datos"></dl>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="t-metricas">
+        <div class="dev-cabeza">
+          <h2 id="t-metricas" class="admin-subtitulo">Métricas</h2>
+          <div class="filtros-admin" role="group" aria-label="Periodo">
+            <button type="button" class="filtro" data-periodo="hora" aria-pressed="false">Última hora</button>
+            <button type="button" class="filtro" data-periodo="dia" aria-pressed="true">Últimas 24 h</button>
+          </div>
+        </div>
+        <dl class="dev-metricas" id="metricas"></dl>
+        <h3 class="dev-subtitulo">Solicitudes por hora (24 h)</h3>
+        <div class="dev-grafico" id="grafico" role="img" aria-label="Solicitudes por hora en las últimas 24 horas"></div>
+        <p class="dev-leyenda"><span class="dev-punto-error" aria-hidden="true"></span> Horas con errores (el número indica cuántos)</p>
+      </section>
+
+      <section class="admin-panel dev-monitoreo" aria-labelledby="t-monitoreo">
+        <h2 id="t-monitoreo" class="admin-subtitulo">Monitoreo y alertas</h2>
+        <ul class="dev-servicios" id="servicios"></ul>
+        <div class="admin-form-acciones">
+          <button type="button" class="boton boton-oscuro" id="probar-alerta">Enviar alerta de prueba</button>
+          <button type="button" class="boton-menu" id="probar-error">Generar error de prueba</button>
+        </div>
+        <p class="admin-nota">El error de prueba queda en el registro, se envía a Sentry (si está activo) y dispara una alerta.</p>
+      </section>
+
+      <section class="admin-panel dev-ancho" aria-labelledby="t-errores">
+        <div class="dev-cabeza">
+          <h2 id="t-errores" class="admin-subtitulo">Fallas de los últimos 7 días</h2>
+          <p class="admin-nota" id="errores-cuenta"></p>
+        </div>
+        <div class="dev-tabla-envoltura">
+          <table class="dev-tabla">
+            <thead><tr><th scope="col">Origen</th><th scope="col">Error</th><th scope="col">Veces</th><th scope="col">Última vez</th><th scope="col">Ruta</th></tr></thead>
+            <tbody id="errores"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel dev-ancho" aria-labelledby="t-registro">
+        <div class="dev-cabeza">
+          <h2 id="t-registro" class="admin-subtitulo">Registro de actividad</h2>
+        </div>
+        <form class="dev-filtros" id="filtros" role="search">
+          <label class="campo">
+            <span>Tipo</span>
+            <select name="tipo">
+              <option value="">Todos</option>
+              <option value="solicitud">Solicitudes</option>
+              <option value="error">Errores del servidor</option>
+              <option value="cliente">Errores del navegador</option>
+              <option value="acceso">Accesos</option>
+              <option value="admin">Acciones del panel</option>
+              <option value="limite">Bloqueos por límite</option>
+              <option value="sistema">Sistema</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Nivel</span>
+            <select name="nivel">
+              <option value="">Todos</option>
+              <option value="error">Error</option>
+              <option value="aviso">Aviso</option>
+              <option value="info">Info</option>
+            </select>
+          </label>
+          <label class="campo campo-buscar">
+            <span>Buscar</span>
+            <input name="q" type="search" placeholder="Ruta, mensaje o detalle…" autocomplete="off" spellcheck="false">
+          </label>
+        </form>
+        <div class="dev-tabla-envoltura">
+          <table class="dev-tabla">
+            <thead><tr><th scope="col">Hora</th><th scope="col">Tipo</th><th scope="col">Detalle</th><th scope="col">Estado</th><th scope="col">ms</th><th scope="col">IP</th></tr></thead>
+            <tbody id="eventos"></tbody>
+          </table>
+        </div>
+        <button type="button" class="boton-menu dev-mas" id="mas">Cargar más</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="detalle" class="dialogo dev-dialogo" aria-labelledby="detalle-titulo">
+    <form method="dialog">
+      <h2 id="detalle-titulo" class="admin-subtitulo">Detalle del evento</h2>
+      <pre id="detalle-json" class="dev-json"></pre>
+      <div class="admin-form-acciones"><button class="boton-menu" value="cerrar">Cerrar</button></div>
+    </form>
+  </dialog>
+
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+</body>
+</html>

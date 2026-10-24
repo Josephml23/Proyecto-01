@@ -1,0 +1,20 @@
+# Dependencias y archivos generados
+node_modules/
+dist/
+dist.tmp/
+public/css/app.css
+
+# Datos de la tienda: base de datos, fotos subidas y contraseñas (nunca a Git)
+/data/
+public/uploads/
+
+# Variables de entorno con secretos
+.env
+.env.*
+!.env.example
+
+# Herramientas y archivos de trabajo locales
+herramientas/
+.taste-skill/
+assets/
+*.log

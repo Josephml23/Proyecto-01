@@ -1,0 +1,158 @@
+/* ================= Lunas que trabajamos: carrusel de tarjetas ================= */
+@layer components {
+  .lunas { background: var(--color-niebla); padding: clamp(4.5rem, 3rem + 6vw, 9rem) var(--margen); }
+  .lunas-titulo { text-align: center; }
+
+  .carrusel { position: relative; margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .carrusel-ventana { overflow: hidden; touch-action: pan-y; }
+  .carrusel-pista {
+    display: flex;
+    transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+  }
+  .carrusel-pista.sin-transicion { transition: none; }
+
+  /* Una diapositiva por categoría, con todas sus lunas a la vista */
+  .categoria { flex: 0 0 100%; min-width: 0; padding: 0 2px 4px; }
+  .categoria-cabeza { display: grid; gap: 0.35rem; padding-right: 8.5rem; min-height: 72px; }
+  .categoria-cabeza h3 {
+    font-family: var(--font-display); font-weight: 400; text-transform: uppercase; color: var(--color-navy);
+    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4rem); line-height: 0.9; letter-spacing: -0.01em;
+  }
+  .categoria-cabeza p { color: var(--color-muted); max-width: 46ch; }
+
+  /* Las tarjetas llenan siempre la misma altura: la sección no cambia de tamaño */
+  .categoria-cartas {
+    --alto: 840px;
+    list-style: none; margin-top: 1.5rem; height: var(--alto);
+    display: grid; gap: 0.9rem; grid-auto-rows: 1fr; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+  .categoria[data-n="2"] .categoria-cartas { --cols: 1; }
+  .categoria[data-n="4"] .categoria-cartas, .categoria[data-n="6"] .categoria-cartas { --cols: 2; }
+  @media (min-width: 640px) {
+    .categoria-cartas { --alto: 760px; gap: 1rem; }
+    .categoria[data-n="2"] .categoria-cartas { --cols: 2; }
+    .categoria[data-n="6"] .categoria-cartas { --cols: 3; }
+  }
+  @media (min-width: 1024px) {
+    .categoria-cartas { --alto: clamp(440px, 38vw, 580px); gap: 1.1rem; }
+    .categoria[data-n="2"] .categoria-cartas { --cols: 2; }
+    .categoria[data-n="4"] .categoria-cartas { --cols: 4; }
+    .categoria[data-n="6"] .categoria-cartas { --cols: 6; }
+  }
+
+  /* Tarjeta tipo post: foto con borde curvo y franja azul, texto sobre azul marino */
+  .carta {
+    position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; cursor: pointer;
+    overflow: hidden; border-radius: 18px; background: var(--color-navy); color: #fff;
+    transition: transform 500ms var(--ease-out);
+  }
+  .carta:hover { transform: translateY(-4px); }
+  .carta-foto {
+    position: relative; flex: 1 1 auto; min-height: 90px; overflow: hidden; margin: 0 -8%;
+    border-radius: 0 0 50% 50% / 0 0 16% 16%;
+    box-shadow: 0 5px 0 var(--color-electrico); /* taste-skill-ignore: franja curva de marca */
+  }
+  .carta-foto img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none;
+    transition: transform 1200ms var(--ease-out);
+  }
+  .carta:hover .carta-foto img { transform: scale(1.06); }
+  .carta-cuerpo { position: relative; flex: none; display: flex; flex-direction: column; padding: 1rem 1.1rem 1rem; }
+  /* Títulos de tarjeta en la letra de texto: Imbue queda para lo grande */
+  .carta h4 {
+    font-family: var(--font-text); font-weight: 600;
+    font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem); line-height: 1.2; letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .carta-cuerpo > p:not(.carta-pie) {
+    margin-top: 0.45rem; color: #cbd5e1; font-size: 1rem; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .categoria[data-n="2"] .carta-cuerpo > p:not(.carta-pie) { -webkit-line-clamp: 3; }
+  @media (min-width: 1024px) {
+    .categoria[data-n="6"] .carta h4 { font-size: 1.0625rem; }
+    .categoria[data-n="6"] .carta-cuerpo > p:not(.carta-pie) { -webkit-line-clamp: 3; font-size: 0.9375rem; }
+    .categoria[data-n="6"] .carta-categoria { display: none; }
+  }
+  @media (max-width: 639px) {
+    .categoria[data-n="4"] .carta h4, .categoria[data-n="6"] .carta h4 { font-size: 1.0625rem; }
+    .categoria[data-n="4"] .carta-cuerpo > p:not(.carta-pie), .categoria[data-n="6"] .carta-cuerpo > p:not(.carta-pie) { display: none; }
+    .categoria[data-n="4"] .carta-categoria, .categoria[data-n="6"] .carta-categoria { display: none; }
+    .carta-cuerpo { padding: 0.8rem 0.85rem 0.85rem; }
+  }
+  .carta-pie { margin-top: auto; padding-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .carta-categoria {
+    display: inline-flex; align-items: center; min-height: 30px; padding: 0 0.8rem; border-radius: 999px;
+    background: var(--color-electrico); color: #fff; font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
+  }
+  .carta-mas {
+    display: inline-flex; align-items: center; gap: 0.35rem; min-height: 34px; padding: 0 0.85rem; border-radius: 999px;
+    background: rgb(255 255 255 / 0.1); color: #fff; font-size: 0.875rem; font-weight: 600; white-space: nowrap;
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
+  }
+  .carta-mas span { font-size: 1.1em; line-height: 1; transition: transform 300ms var(--ease-out); }
+  .carta:hover .carta-mas { background: #fff; color: var(--color-navy); }
+  .carta:hover .carta-mas span { transform: rotate(90deg); }
+  .carta-mas:active { transform: scale(0.95); }
+  /* Ventana con la descripción completa de una luna */
+  .luna-detalle {
+    margin: auto; padding: 0; border: 0; max-width: none; max-height: none;
+    width: min(1040px, 94vw); height: min(680px, 90svh); overflow: hidden;
+    background: var(--color-navy); color: #fff; border-radius: 22px;
+    display: none; grid-template-columns: 5fr 6fr;
+    box-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.6); /* taste-skill-ignore: diálogo */
+  }
+  /* La apertura y el cierre los anima el script, desde la tarjeta tocada */
+  .luna-detalle[open] { display: grid; transform-origin: 0 0; }
+  .luna-detalle::backdrop { background: rgb(11 25 44 / 0.72); transition: opacity 500ms ease; }
+  .luna-detalle.cerrando::backdrop { opacity: 0; transition-duration: 380ms; }
+  .luna-detalle-foto { position: relative; overflow: hidden; min-height: 0; }
+  .luna-detalle-foto::after {
+    content: ""; position: absolute; top: -5%; bottom: -5%; right: -1px; width: 14%;
+    background: var(--color-navy); border-radius: 100% 0 0 100% / 50% 0 0 50%;
+    box-shadow: -6px 0 0 var(--color-electrico); /* taste-skill-ignore: borde curvo de marca */
+  }
+  .luna-detalle-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .luna-detalle-info { overflow-y: auto; overscroll-behavior: contain; padding: clamp(1.75rem, 1rem + 2.5vw, 3rem) clamp(1.5rem, 1rem + 2vw, 3rem) 2rem 1rem; display: flex; flex-direction: column; align-items: flex-start; }
+  .luna-detalle-info h2 {
+    margin-top: 0.9rem; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.75rem, 1.8rem + 3vw, 4.5rem); line-height: 0.9; letter-spacing: -0.01em;
+  }
+  .luna-detalle-resumen { margin-top: 0.9rem; font-size: var(--step-lead); line-height: 1.35; color: #fff; }
+  .luna-detalle .detalle-texto { margin-top: 1.1rem; color: #cbd5e1; line-height: 1.6; }
+  .luna-detalle .detalle-ideal { margin-top: 1.25rem; list-style: none; display: grid; gap: 0.5rem; }
+  .luna-detalle .detalle-ideal::before { content: "Ideal para"; display: block; font-weight: 600; margin-bottom: 0.15rem; }
+  .luna-detalle .detalle-ideal li { position: relative; padding-left: 1.4rem; color: #e2e8f0; }
+  .luna-detalle .detalle-ideal li::before {
+    content: ""; position: absolute; left: 0; top: 0.55em; width: 0.6rem; height: 0.6rem; border-radius: 999px; background: var(--color-electrico);
+  }
+  .luna-detalle .detalle-nota { margin-top: 1.25rem; padding: 0.85rem 1rem; border-radius: 12px; background: var(--color-navy-2); color: #cbd5e1; font-size: 1rem; }
+  .luna-detalle .boton { margin-top: 1.75rem; flex: none; }
+  .luna-detalle-cerrar { position: absolute; top: 14px; right: 14px; z-index: 2; background: rgb(255 255 255 / 0.92); color: var(--color-navy); }
+  @media (max-width: 799px) {
+    .luna-detalle { width: 100%; height: 100%; border-radius: 0; grid-template-columns: 1fr; grid-template-rows: 38svh 1fr; }
+    .luna-detalle-foto::after { top: auto; right: -5%; left: -5%; bottom: -1px; width: auto; height: 16%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; box-shadow: 0 -6px 0 var(--color-electrico); }
+    .luna-detalle-info { padding: 1rem var(--margen) 2rem; }
+  }
+
+  /* Flechas junto al nombre de la categoría */
+  .carrusel-btn {
+    position: absolute; top: 0; z-index: 2; width: 54px; height: 54px; border-radius: 999px;
+    display: grid; place-items: center; background: #fff; color: var(--color-navy); border: 2px solid var(--color-navy);
+    transition: transform 220ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+  }
+  .carrusel-btn svg { width: 24px; height: 24px; transition: transform 260ms var(--ease-out); }
+  .carrusel-ant { right: 66px; }
+  .carrusel-ant svg { transform: rotate(180deg); }
+  .carrusel-sig { right: 0; }
+  .carrusel-btn:hover { background: var(--color-navy); color: #fff; }
+  .carrusel-ant:hover svg { transform: rotate(180deg) translateX(4px); }
+  .carrusel-sig:hover svg { transform: translateX(4px); }
+  .carrusel-btn:active { transform: scale(0.92); }
+  @media (max-width: 639px) {
+    .carrusel-btn { width: 46px; height: 46px; }
+    .carrusel-ant { right: 54px; }
+    .categoria-cabeza { padding-right: 7rem; }
+  }
+}

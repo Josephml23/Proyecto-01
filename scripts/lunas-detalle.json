@@ -1,0 +1,72 @@
+{
+  "multifocales": {
+    "texto": "También llamadas progresivas. Una sola luna reúne la graduación para ver de lejos, a media distancia (la computadora, el tablero del auto) y de cerca, con un cambio gradual de potencia de arriba hacia abajo y sin la línea visible de los bifocales. Al principio se necesitan unos días de adaptación: se mira de frente para lejos y se baja la vista para leer.",
+    "ideal": ["Mayores de 40 años con presbicia que no quieren cambiar de lentes", "Quien alterna lectura, computadora y manejo en el día", "Un aspecto más estético que el bifocal"],
+    "nota": "La calidad del diseño define qué tan amplias son las zonas nítidas; los de tallado digital dan campos más anchos."
+  },
+  "bifocales": {
+    "texto": "Lunas con dos zonas de visión bien separadas: la parte superior para ver de lejos y un segmento pequeño en la parte inferior para leer. El cambio de una zona a otra es inmediato, por eso son fáciles de usar desde el primer día.",
+    "ideal": ["Quien necesita lejos y cerca, pero casi no usa la distancia intermedia", "Personas que no se adaptan a las progresivas", "Una alternativa económica a las multifocales"],
+    "nota": "La línea del segmento se nota en la luna y la distancia de la computadora no queda bien enfocada."
+  },
+  "policarbonato": {
+    "texto": "Material plástico de gran resistencia a los impactos, mucho más que la resina común, y más ligero y delgado. Filtra los rayos ultravioleta de forma natural, por eso es el material recomendado cuando la seguridad es lo primero.",
+    "ideal": ["Niños y adolescentes", "Deportes y trabajos con riesgo de golpes", "Monturas al aire o semi al aire, que necesitan lunas firmes"],
+    "nota": "Se raya con más facilidad que otros materiales, por eso siempre conviene con tratamiento antirrayas."
+  },
+  "resina": {
+    "texto": "Es el material más usado en lunas oftálmicas (también conocido como CR-39, de índice 1.50). Pesa casi la mitad que el cristal, da muy buena calidad de visión y admite todos los tratamientos: antirreflejo, filtro blue y fotocromático.",
+    "ideal": ["Uso diario con graduaciones bajas y medias", "Quien busca comodidad y buen precio", "Combinarla con cualquier tratamiento"],
+    "nota": "En graduaciones altas queda más gruesa; ahí conviene un material de alto índice."
+  },
+  "cristal": {
+    "texto": "Luna mineral, el material tradicional de la óptica. Ofrece una nitidez excelente y es muy resistente a las rayas, por eso dura muchos años con buena apariencia.",
+    "ideal": ["Quien prioriza la nitidez y que no se raye", "Ambientes con polvo o arena", "Personas acostumbradas a lunas de cristal"],
+    "nota": "Es más pesado que la resina y puede romperse con un golpe fuerte; no se recomienda para niños ni deportes."
+  },
+  "nk": {
+    "texto": "Lunas de resina de alto índice de refracción: desvían más la luz, así que con la misma graduación quedan más delgadas, planas y livianas. Mejoran la estética de los lentes con medidas altas y se ven menos gruesas en el borde de la montura.",
+    "ideal": ["Graduaciones altas de miopía o hipermetropía", "Monturas finas, metálicas o al aire", "Quien quiere lentes más livianos y estéticos"],
+    "nota": "Mientras más alto el índice, más importante es sumar antirreflejo para evitar reflejos."
+  },
+  "blue": {
+    "texto": "Filtro que bloquea parte de la luz azul-violeta que emiten las pantallas del celular, la computadora y la luz LED. Ayuda a reducir el cansancio y la sequedad de la vista al final del día y suele venir junto con antirreflejo.",
+    "ideal": ["Trabajo o estudio frente a la computadora", "Uso prolongado del celular, sobre todo de noche", "Quien siente los ojos cansados después de las pantallas"],
+    "nota": "La luna puede verse con un ligero reflejo azulado o violeta; es normal y propio del filtro."
+  },
+  "antirreflejo": {
+    "texto": "Capa delgada aplicada sobre la luna que elimina los reflejos de luz en ambas caras. Deja pasar más luz al ojo, mejora el contraste y quita los destellos de focos y faros; además, en las fotos y frente a otras personas tus ojos se ven sin brillos.",
+    "ideal": ["Manejar de noche", "Trabajo con luces fuertes o fluorescentes", "Cualquier luna: es el tratamiento más recomendado"],
+    "nota": "Requiere limpieza con paño de microfibra y líquido adecuado para que dure."
+  },
+  "transitions": {
+    "texto": "Lunas fotocromáticas: se oscurecen solas con la luz ultravioleta del sol y vuelven a ser claras en interiores, en pocos minutos. Así un solo par de lentes sirve de lentes de ver y de lentes de sol, con protección UV completa.",
+    "ideal": ["Quien entra y sale mucho al exterior", "No querer cargar dos pares de lentes", "Ojos sensibles a la luz"],
+    "nota": "Dentro del auto se oscurecen menos, porque el parabrisas filtra gran parte de los rayos UV."
+  },
+  "photogray": {
+    "texto": "Lunas fotocromáticas de cristal mineral: pasan de claras a un tono gris cuando reciben la luz del sol y se aclaran en sombra. Al ser de cristal, el efecto está dentro del material y combina la protección solar con la resistencia a las rayas del cristal.",
+    "ideal": ["Quien prefiere lunas de cristal", "Uso frecuente al aire libre", "Graduaciones que ya se trabajan en cristal"],
+    "nota": "Son más pesadas que las fotocromáticas de resina y tardan un poco más en aclararse."
+  },
+  "panal": {
+    "texto": "Tratamiento antirreflejo con una microrretícula en forma de panal que ayuda a relajar la vista y reducir la fatiga visual en jornadas largas. Se suma al antirreflejo para disminuir los destellos y hacer más cómodo el uso continuo de los lentes.",
+    "ideal": ["Jornadas largas de lectura o computadora", "Quien termina el día con la vista cansada", "Complementar el antirreflejo"],
+    "nota": "Pregúntanos en tienda por las opciones y el precio de este tratamiento."
+  },
+  "freeform": {
+    "texto": "Tecnología de tallado digital: la superficie de la luna se fabrica punto a punto con máquinas de alta precisión, según tu receta y las medidas de tu montura. El resultado son campos de visión más amplios y nítidos, sobre todo en progresivas y graduaciones altas.",
+    "ideal": ["Lentes progresivos con campos amplios", "Graduaciones altas o con astigmatismo", "Quien busca la máxima nitidez"],
+    "nota": "Se toman medidas personalizadas en tienda para aprovechar todo el diseño."
+  },
+  "varilux": {
+    "texto": "La marca de lentes progresivos de Essilor, creadora del primer lente progresivo en 1959. Sus diseños buscan una transición suave entre lejos, intermedio y cerca, con buena visión en movimiento y una adaptación rápida.",
+    "ideal": ["Quien quiere progresivos de marca reconocida", "Usuarios exigentes con la nitidez lateral", "Primeros usuarios de progresivos que buscan adaptarse rápido"],
+    "nota": "Hay varias líneas Varilux; te recomendamos la que mejor va con tu receta y tu presupuesto."
+  },
+  "duraquarz": {
+    "texto": "Línea de lunas de resina con un endurecido antirrayas que protege la superficie del desgaste diario. Mantiene la luna clara por más tiempo y alarga la vida de tus lentes.",
+    "ideal": ["Uso diario intenso", "Quien suele dejar los lentes sin estuche", "Cuidar la inversión en lunas de resina"],
+    "nota": "Pregúntanos en tienda por las combinaciones con antirreflejo y filtro blue."
+  }
+}

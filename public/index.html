@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Óptica Azul · Tus ojos son mucho más de lo que ven</title>
+  <meta name="description" content="Óptica Azul: monturas oftálmicas, lentes de sol, lunas a medida y examen visual. Mira los nuevos ingresos y consulta disponibilidad por WhatsApp.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="img/icono.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/reporte-errores.js"></script>
+  <script src="js/intro-gate.js"></script>
+  <script src="js/config.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="js/intro.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/carrusel.js" defer></script>
+  <script src="js/consentimiento.js" defer></script>
+</head>
+<body class="bg-paper text-ink font-text antialiased">
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.18 15.26l-.3-.18-2.9.76.78-2.83-.2-.31A8.2 8.2 0 0 1 12 3.8Z"/>
+      <path fill="currentColor" d="M8.6 7.3c.2-.4.45-.5.75-.5h.55c.2 0 .42.05.55.4l.8 1.95c.08.2.04.45-.1.65l-.55.7c-.13.17-.15.4-.04.6a7 7 0 0 0 2.95 2.8c.2.1.43.07.58-.07l.72-.66c.2-.18.47-.22.7-.12l1.95.85c.3.12.4.33.4.53v.6c0 .33-.17.62-.47.82-.66.43-1.5.62-2.3.4-3.1-.85-5.55-3.3-6.35-6.4-.2-.75.02-1.55.41-2.15Z"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.78.12V9.77a5.76 5.76 0 0 0-.78-.05 5.76 5.76 0 1 0 5.76 5.76V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.29 4.29 0 0 1-3.32-1.48Z"/>
+    </symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6.6 2.5c.5-.3 1.1-.2 1.5.2l2.4 2.9c.4.5.4 1.2 0 1.7L9 9c1.2 2.5 3.3 4.6 5.9 5.9l1.7-1.5c.5-.4 1.2-.4 1.7 0l2.9 2.4c.4.4.5 1 .2 1.5l-1.2 2.1c-.5.9-1.6 1.3-2.6 1C10.9 18.7 5.3 13.1 3.6 6.4c-.3-1 .1-2.1 1-2.6l2-1.3Z"/>
+    </symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+  </svg>
+
+  <a href="#catalogo" class="saltar-contenido">Ir al catálogo</a>
+
+  <!-- Intro: la página empieza desenfocada y se enfoca al atravesar el lente -->
+  <div id="intro" class="intro">
+    <div class="intro-blur"></div>
+    <svg class="intro-gafas" viewBox="0 0 600 220" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="destello" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff3b3b"/>
+          <stop offset=".2" stop-color="#ffb21e"/>
+          <stop offset=".4" stop-color="#f5f03a"/>
+          <stop offset=".6" stop-color="#2fd36b"/>
+          <stop offset=".8" stop-color="#2f8bff"/>
+          <stop offset="1" stop-color="#b44dff"/>
+        </linearGradient>
+      </defs>
+      <path class="montura" d="M70 110 L18 92 M530 110 L582 92"/>
+      <path class="montura" d="M250 104 Q300 72 350 104"/>
+      <circle class="lente" cx="160" cy="110" r="90"/>
+      <circle class="lente" cx="440" cy="110" r="90"/>
+      <path class="destello" d="M98 82 A70 70 0 0 1 150 44"/>
+      <path class="destello" d="M378 82 A70 70 0 0 1 430 44"/>
+    </svg>
+    <p class="intro-hint">Toca o desliza para enfocar</p>
+  </div>
+
+  <header class="cabecera">
+    <div class="cabecera-in">
+      <a href="#inicio" class="cabecera-logo" aria-label="Óptica Azul, inicio">
+        <img src="img/logo-optica-azul.png" width="720" height="370" alt="Óptica Azul">
+      </a>
+      <nav class="cabecera-nav" aria-label="Secciones">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#lunas">Lunas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="cabecera-acciones">
+        <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-movil">Menú</button>
+      </div>
+    </div>
+    <nav id="menu-movil" class="menu-movil" aria-label="Secciones" hidden>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#lunas">Lunas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+
+    <section class="heroe" aria-labelledby="nombre-optica">
+      <figure class="heroe-foto">
+        <img src="img/iris.webp" width="1200" height="1500" alt="Iris humano visto de cerca, con fibras doradas y verdes alrededor de la pupila" fetchpriority="high">
+      </figure>
+      <div class="heroe-texto">
+        <p class="heroe-eslogan">Tus ojos son mucho más de lo que ven.</p>
+        <p class="heroe-apoyo">Monturas, lunas a medida y examen visual. Mira lo que acaba de llegar a tienda y pregúntanos por tu modelo.</p>
+        <div class="heroe-acciones">
+          <a class="boton boton-principal" href="#catalogo">Explorar catálogo
+            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-flecha"/></svg>
+          </a>
+          <a class="enlace-claro" data-wa href="https://wa.me/51924448353" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+      <h1 id="nombre-optica" class="heroe-nombre" translate="no">Óptica Azul</h1>
+    </section>
+
+    <section id="catalogo" class="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="catalogo-cabeza" data-reveal>
+        <h2 id="titulo-catalogo" class="titulo">Nuevos Ingresos</h2>
+        <p class="catalogo-intro">Modelos recién llegados a tienda, solo en exhibición. Elige el que te guste y te confirmamos por WhatsApp si hay en tu color y medida.</p>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar por tipo">
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-filtro="oftalmica" aria-pressed="false">Monturas oftálmicas</button>
+        <button type="button" class="filtro" data-filtro="sol" aria-pressed="false">Gafas de sol</button>
+        <button type="button" class="filtro" data-filtro="deportiva" aria-pressed="false">Deportivas</button>
+        <button type="button" class="filtro" data-filtro="lectura" aria-pressed="false">Lectura</button>
+        <button type="button" class="filtro" data-filtro="unisex" aria-pressed="false">Unisex</button>
+        <button type="button" class="filtro" data-filtro="infantil" aria-pressed="false">Niños</button>
+      </div>
+      <p class="catalogo-cuenta" aria-live="polite" id="catalogo-cuenta"></p>
+
+      <ul class="rejilla" id="rejilla" aria-labelledby="titulo-catalogo">
+        <li class="rejilla-cargando">Cargando modelos…</li>
+      </ul>
+      <noscript><p class="catalogo-intro">Activa JavaScript para ver el catálogo, o escríbenos por WhatsApp al +51 924 448 353.</p></noscript>
+    </section>
+
+    <section id="lunas" class="lunas" aria-labelledby="titulo-lunas">
+      <h2 id="titulo-lunas" class="titulo lunas-titulo">Lunas que trabajamos</h2>
+      <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Lunas que trabajamos">
+        <div class="carrusel-ventana">
+          <div class="carrusel-pista" id="carrusel-pista">
+          <section class="categoria" data-n="2" aria-roledescription="diapositiva" aria-label="Tipo de visión">
+            <div class="categoria-cabeza">
+              <h3>Tipo de visión</h3>
+              <p>Según las distancias que necesitas ver con claridad.</p>
+            </div>
+            <ul class="categoria-cartas">
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/multifocales.webp?v=2" width="900" height="1125" decoding="async" alt="Luna progresiva sobre un texto, enfocando distintas distancias"></div>
+              <div class="carta-cuerpo">
+                <h4>Multifocales</h4>
+                <p>Lentes progresivas para ver de cerca, a media distancia y de lejos con una sola luna, sin cortes visibles.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tipo de visión</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">También llamadas progresivas. Una sola luna reúne la graduación para ver de lejos, a media distancia (la computadora, el tablero del auto) y de cerca, con un cambio gradual de potencia de arriba hacia abajo y sin la línea visible de los bifocales. Al principio se necesitan unos días de adaptación: se mira de frente para lejos y se baja la vista para leer.</p><ul class="detalle-ideal"><li>Mayores de 40 años con presbicia que no quieren cambiar de lentes</li><li>Quien alterna lectura, computadora y manejo en el día</li><li>Un aspecto más estético que el bifocal</li></ul><p class="detalle-nota">La calidad del diseño define qué tan amplias son las zonas nítidas; los de tallado digital dan campos más anchos.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/bifocales.webp?v=2" width="900" height="1125" decoding="async" alt="Luna bifocal con el segmento de lectura visible en la parte inferior"></div>
+              <div class="carta-cuerpo">
+                <h4>Bifocales</h4>
+                <p>Dos campos de visión bien definidos: uno para cerca y otro para lejos.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tipo de visión</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Lunas con dos zonas de visión bien separadas: la parte superior para ver de lejos y un segmento pequeño en la parte inferior para leer. El cambio de una zona a otra es inmediato, por eso son fáciles de usar desde el primer día.</p><ul class="detalle-ideal"><li>Quien necesita lejos y cerca, pero casi no usa la distancia intermedia</li><li>Personas que no se adaptan a las progresivas</li><li>Una alternativa económica a las multifocales</li></ul><p class="detalle-nota">La línea del segmento se nota en la luna y la distancia de la computadora no queda bien enfocada.</p></div>
+              </li>
+            </ul>
+          </section>
+          <section class="categoria" data-n="4" aria-roledescription="diapositiva" aria-label="Material">
+            <div class="categoria-cabeza">
+              <h3>Material</h3>
+              <p>El material decide el peso, el grosor y la resistencia.</p>
+            </div>
+            <ul class="categoria-cartas">
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/policarbonato.webp?v=2" width="900" height="1125" decoding="async" alt="Lentes deportivos con lunas intercambiables de policarbonato"></div>
+              <div class="carta-cuerpo">
+                <h4>Policarbonato</h4>
+                <p>Muy resistente a los golpes. Ideal para niños, deporte y uso diario intenso.</p>
+                <p class="carta-pie"><span class="carta-categoria">Material</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Material plástico de gran resistencia a los impactos, mucho más que la resina común, y más ligero y delgado. Filtra los rayos ultravioleta de forma natural, por eso es el material recomendado cuando la seguridad es lo primero.</p><ul class="detalle-ideal"><li>Niños y adolescentes</li><li>Deportes y trabajos con riesgo de golpes</li><li>Monturas al aire o semi al aire, que necesitan lunas firmes</li></ul><p class="detalle-nota">Se raya con más facilidad que otros materiales, por eso siempre conviene con tratamiento antirrayas.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/resina.webp?v=2" width="900" height="1125" decoding="async" alt="Lentes de lunas de resina sobre un libro abierto"></div>
+              <div class="carta-cuerpo">
+                <h4>Resina</h4>
+                <p>Ligera y cómoda, el material estándar en lunas oftálmicas.</p>
+                <p class="carta-pie"><span class="carta-categoria">Material</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Es el material más usado en lunas oftálmicas (también conocido como CR-39, de índice 1.50). Pesa casi la mitad que el cristal, da muy buena calidad de visión y admite todos los tratamientos: antirreflejo, filtro blue y fotocromático.</p><ul class="detalle-ideal"><li>Uso diario con graduaciones bajas y medias</li><li>Quien busca comodidad y buen precio</li><li>Combinarla con cualquier tratamiento</li></ul><p class="detalle-nota">En graduaciones altas queda más gruesa; ahí conviene un material de alto índice.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/cristal.webp?v=3" width="900" height="1125" decoding="async" alt="Lentes antiguos con lunas redondas de cristal"></div>
+              <div class="carta-cuerpo">
+                <h4>Cristal</h4>
+                <p>Mineral tradicional, de gran nitidez y resistente a las rayas.</p>
+                <p class="carta-pie"><span class="carta-categoria">Material</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Luna mineral, el material tradicional de la óptica. Ofrece una nitidez excelente y es muy resistente a las rayas, por eso dura muchos años con buena apariencia.</p><ul class="detalle-ideal"><li>Quien prioriza la nitidez y que no se raye</li><li>Ambientes con polvo o arena</li><li>Personas acostumbradas a lunas de cristal</li></ul><p class="detalle-nota">Es más pesado que la resina y puede romperse con un golpe fuerte; no se recomienda para niños ni deportes.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/nk.webp?v=3" width="900" height="1125" decoding="async" alt="Lentes al aire con lunas delgadas y livianas"></div>
+              <div class="carta-cuerpo">
+                <h4>NK alto índice</h4>
+                <p>Resina de alta refracción: lunas más delgadas y livianas para medidas altas.</p>
+                <p class="carta-pie"><span class="carta-categoria">Material</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Lunas de resina de alto índice de refracción: desvían más la luz, así que con la misma graduación quedan más delgadas, planas y livianas. Mejoran la estética de los lentes con medidas altas y se ven menos gruesas en el borde de la montura.</p><ul class="detalle-ideal"><li>Graduaciones altas de miopía o hipermetropía</li><li>Monturas finas, metálicas o al aire</li><li>Quien quiere lentes más livianos y estéticos</li></ul><p class="detalle-nota">Mientras más alto el índice, más importante es sumar antirreflejo para evitar reflejos.</p></div>
+              </li>
+            </ul>
+          </section>
+          <section class="categoria" data-n="6" aria-roledescription="diapositiva" aria-label="Tratamientos">
+            <div class="categoria-cabeza">
+              <h3>Tratamientos</h3>
+              <p>Capas y tecnologías que cuidan tu vista frente a la luz y las pantallas.</p>
+            </div>
+            <ul class="categoria-cartas">
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/blue.webp?v=3" width="900" height="1125" decoding="async" alt="Lentes con filtro de luz azul para pantallas"></div>
+              <div class="carta-cuerpo">
+                <h4>Blue</h4>
+                <p>Filtro contra la luz azul de pantallas, celulares y computadoras.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tratamientos</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Filtro que bloquea parte de la luz azul-violeta que emiten las pantallas del celular, la computadora y la luz LED. Ayuda a reducir el cansancio y la sequedad de la vista al final del día y suele venir junto con antirreflejo.</p><ul class="detalle-ideal"><li>Trabajo o estudio frente a la computadora</li><li>Uso prolongado del celular, sobre todo de noche</li><li>Quien siente los ojos cansados después de las pantallas</li></ul><p class="detalle-nota">La luna puede verse con un ligero reflejo azulado o violeta; es normal y propio del filtro.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/antirreflejo.webp?v=2" width="900" height="1125" decoding="async" alt="Comparación de una luna con reflejos y otra con antirreflejo"></div>
+              <div class="carta-cuerpo">
+                <h4>Antirreflejo (AR)</h4>
+                <p>Elimina reflejos y destellos molestos, sobre todo al manejar de noche.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tratamientos</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Capa delgada aplicada sobre la luna que elimina los reflejos de luz en ambas caras. Deja pasar más luz al ojo, mejora el contraste y quita los destellos de focos y faros; además, en las fotos y frente a otras personas tus ojos se ven sin brillos.</p><ul class="detalle-ideal"><li>Manejar de noche</li><li>Trabajo con luces fuertes o fluorescentes</li><li>Cualquier luna: es el tratamiento más recomendado</li></ul><p class="detalle-nota">Requiere limpieza con paño de microfibra y líquido adecuado para que dure.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/transitions.webp?v=2" width="900" height="1125" decoding="async" alt="Lentes fotocromáticos oscurecidos bajo la luz del sol"></div>
+              <div class="carta-cuerpo">
+                <h4>Transitions</h4>
+                <p>Lunas fotosensibles que se oscurecen al sol y se aclaran en interiores.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tratamientos</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Lunas fotocromáticas: se oscurecen solas con la luz ultravioleta del sol y vuelven a ser claras en interiores, en pocos minutos. Así un solo par de lentes sirve de lentes de ver y de lentes de sol, con protección UV completa.</p><ul class="detalle-ideal"><li>Quien entra y sale mucho al exterior</li><li>No querer cargar dos pares de lentes</li><li>Ojos sensibles a la luz</li></ul><p class="detalle-nota">Dentro del auto se oscurecen menos, porque el parabrisas filtra gran parte de los rayos UV.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/photogray.webp?v=2" width="900" height="1125" decoding="async" alt="Lentes de lunas grises sobre la arena de una playa"></div>
+              <div class="carta-cuerpo">
+                <h4>Photogray</h4>
+                <p>Fotocromático mineral que pasa de claro a gris con la luz del sol.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tratamientos</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Lunas fotocromáticas de cristal mineral: pasan de claras a un tono gris cuando reciben la luz del sol y se aclaran en sombra. Al ser de cristal, el efecto está dentro del material y combina la protección solar con la resistencia a las rayas del cristal.</p><ul class="detalle-ideal"><li>Quien prefiere lunas de cristal</li><li>Uso frecuente al aire libre</li><li>Graduaciones que ya se trabajan en cristal</li></ul><p class="detalle-nota">Son más pesadas que las fotocromáticas de resina y tardan un poco más en aclararse.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/panal.webp?v=3" width="900" height="1125" decoding="async" alt="Lentes apoyados sobre un libro abierto después de una lectura larga"></div>
+              <div class="carta-cuerpo">
+                <h4>Panal de abeja</h4>
+                <p>Antirreflejo con microrretícula que ayuda a reducir la fatiga visual.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tratamientos</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Tratamiento antirreflejo con una microrretícula en forma de panal que ayuda a relajar la vista y reducir la fatiga visual en jornadas largas. Se suma al antirreflejo para disminuir los destellos y hacer más cómodo el uso continuo de los lentes.</p><ul class="detalle-ideal"><li>Jornadas largas de lectura o computadora</li><li>Quien termina el día con la vista cansada</li><li>Complementar el antirreflejo</li></ul><p class="detalle-nota">Pregúntanos en tienda por las opciones y el precio de este tratamiento.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/freeform.webp?v=3" width="900" height="1125" decoding="async" alt="Técnicos tallando lunas para lentes en un laboratorio óptico"></div>
+              <div class="carta-cuerpo">
+                <h4>Free Form digital</h4>
+                <p>Tallado digital de alta precisión, punto a punto, según tu receta.</p>
+                <p class="carta-pie"><span class="carta-categoria">Tratamientos</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Tecnología de tallado digital: la superficie de la luna se fabrica punto a punto con máquinas de alta precisión, según tu receta y las medidas de tu montura. El resultado son campos de visión más amplios y nítidos, sobre todo en progresivas y graduaciones altas.</p><ul class="detalle-ideal"><li>Lentes progresivos con campos amplios</li><li>Graduaciones altas o con astigmatismo</li><li>Quien busca la máxima nitidez</li></ul><p class="detalle-nota">Se toman medidas personalizadas en tienda para aprovechar todo el diseño.</p></div>
+              </li>
+            </ul>
+          </section>
+          <section class="categoria" data-n="2" aria-roledescription="diapositiva" aria-label="Marcas">
+            <div class="categoria-cabeza">
+              <h3>Marcas</h3>
+              <p>Líneas reconocidas con las que también trabajamos.</p>
+            </div>
+            <ul class="categoria-cartas">
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/varilux.webp?v=2" width="900" height="1125" decoding="async" alt="Vista de una calle de noche a través de una luna progresiva Varilux"></div>
+              <div class="carta-cuerpo">
+                <h4>Varilux</h4>
+                <p>La referencia mundial en lentes progresivas, de Essilor.</p>
+                <p class="carta-pie"><span class="carta-categoria">Marcas</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">La marca de lentes progresivos de Essilor, creadora del primer lente progresivo en 1959. Sus diseños buscan una transición suave entre lejos, intermedio y cerca, con buena visión en movimiento y una adaptación rápida.</p><ul class="detalle-ideal"><li>Quien quiere progresivos de marca reconocida</li><li>Usuarios exigentes con la nitidez lateral</li><li>Primeros usuarios de progresivos que buscan adaptarse rápido</li></ul><p class="detalle-nota">Hay varias líneas Varilux; te recomendamos la que mejor va con tu receta y tu presupuesto.</p></div>
+              </li>
+              <li class="carta">
+              <div class="carta-foto"><img draggable="false" src="img/lunas/duraquarz.webp?v=2" width="900" height="1125" decoding="async" alt="Persona limpiando sus lentes con un paño"></div>
+              <div class="carta-cuerpo">
+                <h4>Duraquarz</h4>
+                <p>Línea en resina con endurecido antirrayas para mayor duración.</p>
+                <p class="carta-pie"><span class="carta-categoria">Marcas</span><button class="carta-mas" type="button">Ver más <span aria-hidden="true">+</span></button></p>
+              </div>
+              <div class="carta-detalle" hidden><p class="detalle-texto">Línea de lunas de resina con un endurecido antirrayas que protege la superficie del desgaste diario. Mantiene la luna clara por más tiempo y alarga la vida de tus lentes.</p><ul class="detalle-ideal"><li>Uso diario intenso</li><li>Quien suele dejar los lentes sin estuche</li><li>Cuidar la inversión en lunas de resina</li></ul><p class="detalle-nota">Pregúntanos en tienda por las combinaciones con antirreflejo y filtro blue.</p></div>
+              </li>
+            </ul>
+          </section>
+          </div>
+        </div>
+        <button class="carrusel-btn carrusel-ant" id="carrusel-ant" type="button" aria-label="Categoría anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        <button class="carrusel-btn carrusel-sig" id="carrusel-sig" type="button" aria-label="Categoría siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </div>
+    </section>
+
+    <section id="contacto" class="contacto" aria-labelledby="titulo-contacto">
+      <div class="contacto-info" data-reveal>
+        <h2 id="titulo-contacto" class="contacto-titulo">Visítanos</h2>
+        <p class="contacto-lead">Ven a medir tu vista y probarte las monturas con calma, frente al espejo.</p>
+        <dl class="datos">
+          <div class="dato">
+            <dt>Dirección</dt>
+            <dd><a href="https://maps.app.goo.gl/peyQUkr5z9CbrNk9A" target="_blank" rel="noopener">Calle Peral 204, Interior 3</a><span>Arequipa, Perú</span></dd>
+          </div>
+          <div class="dato">
+            <dt>Horario</dt>
+            <dd>Lunes a sábado, 9:30 a 20:00<span>Domingos y feriados cerrado</span></dd>
+          </div>
+          <div class="dato dato-telefono">
+            <dt>WhatsApp</dt>
+            <dd><a data-wa href="https://wa.me/51924448353" target="_blank" rel="noopener">+51 924 448 353</a></dd>
+          </div>
+          <div class="dato dato-telefono">
+            <dt>TikTok</dt>
+            <dd><a data-tiktok data-tiktok-usuario href="https://www.tiktok.com/@opticaazul204" target="_blank" rel="noopener">@opticaazul204</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="contacto-mapa">
+        <div class="mapa">
+          <iframe title="Mapa de Google con la ubicación de Óptica Azul" data-src="https://www.google.com/maps?q=%C3%93ptica%20Azul%2C%20C.%20Peral%20204%20A%2C%20Arequipa%2004001&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+          <div class="mapa-bloqueado">
+            <p>El mapa de Google está desactivado porque puede guardar cookies de Google.</p>
+            <button type="button" class="boton boton-principal" data-cookies="aceptar">Mostrar el mapa</button>
+            <a href="https://maps.app.goo.gl/peyQUkr5z9CbrNk9A" target="_blank" rel="noopener">Abrir la ubicación en Google Maps</a>
+          </div>
+        </div>
+        <a class="mapa-enlace" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C3%93ptica%20Azul%2C%20C.%20Peral%20204%20A%2C%20Arequipa%2004001" target="_blank" rel="noopener">
+          Cómo llegar con Google Maps
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-columnas">
+      <div>
+        <p class="pie-titulo">Dirección</p>
+        <p>Calle Peral 204, Interior 3</p>
+        <p>Arequipa, Perú</p>
+      </div>
+      <div>
+        <p class="pie-titulo">Horario</p>
+        <p>Lunes a sábado</p>
+        <p>9:30 a 20:00</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <p class="pie-titulo">Secciones</p>
+        <p><a href="#catalogo">Catálogo</a></p>
+        <p><a href="#lunas">Lunas</a></p>
+        <p><a href="#contacto">Contacto</a></p>
+      </nav>
+      <div>
+        <p class="pie-titulo">Contacto</p>
+        <p><a data-wa href="https://wa.me/51924448353" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p><a data-tiktok href="https://www.tiktok.com/@opticaazul204" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <svg class="pie-marca" translate="no" viewBox="0 0 1000 168" role="img" aria-label="Óptica Azul">
+      <text x="0" y="160" textLength="1000" lengthAdjust="spacingAndGlyphs">ÓPTICA AZUL</text>
+    </svg>
+    <div class="pie-legal">
+      <p>© <span id="anio">2026</span> Óptica Azul. Tus ojos son mucho más de lo que ven.</p>
+      <p class="pie-legales"><a href="privacidad">Política de privacidad</a> · <a href="cookies">Política de cookies</a> · <button type="button" class="pie-enlace" data-configurar-cookies>Configurar cookies</button></p>
+      <details class="creditos">
+        <summary>Créditos de fotografías</summary>
+        <p>Fotografías con licencia abierta, vía Wikimedia Commons y StockSnap: «Iris of human male», Osmo Lundell (CC BY-SA 4.0); «Iris Macro, Eye close-up», Matt Ming (CC BY 2.0); «2023 Okulary korekcyjne», Jacek Halicki (CC BY-SA 4.0); «Eyeglasses Book», Skitter Photo (CC0); «Eyeglasses» (CC BY 4.0); «Woman in Eyeglasses (7)», PxHere (CC0); «American Optical Original Pilot Aviator sunglasses», Guy Sie (CC BY-SA 2.0); «2013-0314-ThomBrowne-Sunglasses», Bobak Ha'Eri (CC BY 3.0); «Mezmay, Sports sunglasses, Russia», Vyacheslav Argenberg (CC BY 4.0); «B&amp;W girl portrait with sunglasses», Hamed Saber (CC BY 2.0); «Woman wearing sunglasses», Rootology (CC BY-SA 3.0). Las fotos de «Lunas que trabajamos» son de Openverse y Wikimedia Commons con licencias CC0, CC BY y CC BY-SA. Autores, enlaces y licencias en <a href="data/creditos.txt">creditos.txt</a>.</p>
+      </details>
+    </div>
+  </footer>
+
+  <!-- Detalle de una luna -->
+  <dialog id="luna-detalle" class="luna-detalle" aria-labelledby="luna-detalle-titulo">
+    <button class="ficha-cerrar luna-detalle-cerrar" id="luna-detalle-cerrar" type="button">Cerrar <span aria-hidden="true">✕</span></button>
+    <div class="luna-detalle-foto"><img id="luna-detalle-img" src="" alt="" width="900" height="1125"></div>
+    <div class="luna-detalle-info">
+      <p class="carta-categoria" id="luna-detalle-categoria"></p>
+      <h2 id="luna-detalle-titulo">Luna</h2>
+      <p class="luna-detalle-resumen" id="luna-detalle-resumen"></p>
+      <div id="luna-detalle-cuerpo"></div>
+      <a class="boton boton-wa-verde" id="luna-detalle-wa" href="https://wa.me/51924448353" target="_blank" rel="noopener">
+        <svg class="h-5 w-5" aria-hidden="true"><use href="#i-wa"/></svg>
+        Consultar por esta luna
+      </a>
+    </div>
+  </dialog>
+
+  <!-- Ficha de producto: fotos, información y paso al siguiente modelo -->
+  <dialog id="ficha" class="ficha" aria-labelledby="ficha-nombre">
+    <div class="ficha-barra">
+      <p class="ficha-pos" id="ficha-pos" aria-live="polite"></p>
+      <button class="ficha-cerrar" id="ficha-cerrar" type="button">Cerrar <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="ficha-cuerpo" id="ficha-cuerpo">
+      <div class="ficha-galeria">
+        <div class="ficha-foto" id="ficha-foto">
+          <img id="ficha-img" src="" alt="" width="1000" height="1250">
+          <button class="ficha-foto-btn ficha-foto-ant" id="ficha-foto-ant" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          <button class="ficha-foto-btn ficha-foto-sig" id="ficha-foto-sig" type="button" aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          <p class="ficha-contador" id="ficha-contador"></p>
+        </div>
+        <ul class="ficha-miniaturas" id="ficha-miniaturas" aria-label="Fotos del modelo"></ul>
+      </div>
+      <div class="ficha-info">
+        <p class="ficha-marca" id="ficha-marca"></p>
+        <h2 class="ficha-nombre" id="ficha-nombre">Modelo</h2>
+        <p class="ficha-tipo" id="ficha-tipo"></p>
+        <p class="ficha-desc" id="ficha-desc"></p>
+        <div class="ficha-consulta">
+          <a class="boton boton-wa-verde" id="ficha-wa" href="https://wa.me/51924448353" target="_blank" rel="noopener">
+            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-wa"/></svg>
+            Preguntar si está disponible
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="ficha-nav" aria-label="Otros modelos">
+      <button class="ficha-flecha ficha-ant" id="ficha-ant" type="button">
+        <span class="ficha-flecha-icono" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+        <span class="ficha-flecha-texto"><small>Anterior</small><span id="ficha-ant-nombre"></span></span>
+      </button>
+      <button class="ficha-flecha ficha-sig" id="ficha-sig" type="button">
+        <span class="ficha-flecha-texto"><small>Siguiente</small><span id="ficha-sig-nombre"></span></span>
+        <span class="ficha-flecha-icono" aria-hidden="true"><svg><use href="#i-flecha"/></svg></span>
+      </button>
+    </nav>
+  </dialog>
+
+  <div class="aviso-cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos solo lo necesario para que la página funcione. El <strong>mapa de Google</strong> puede guardar cookies de Google si lo activas. <a href="cookies">Saber más</a></p>
+    <div class="aviso-cookies-acciones">
+      <button type="button" class="boton boton-principal" data-cookies="aceptar">Aceptar el mapa</button>
+      <button type="button" class="boton-menu" data-cookies="rechazar">Solo necesarias</button>
+    </div>
+  </div>
+
+  <a class="wa-flotante" data-wa href="https://wa.me/51924448353" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+</body>
+</html>

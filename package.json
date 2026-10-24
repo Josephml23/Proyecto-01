@@ -1,0 +1,29 @@
+{
+  "name": "optica-azul",
+  "version": "1.1.0",
+  "description": "Sitio web y panel de gerencia de Óptica Azul",
+  "scripts": {
+    "css": "tailwindcss -i src/input.css -o public/css/app.css --minify",
+    "build": "npm run -s css && node scripts/build.mjs",
+    "prestart": "npm run -s build",
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node scripts/dev.mjs",
+    "clave": "node --disable-warning=ExperimentalWarning scripts/set-password.js",
+    "tunel": "herramientas\\cloudflared.exe tunnel --no-autoupdate --url http://localhost:3000"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "esbuild": "^0.25.12",
+    "tailwindcss": "^4.3.3"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  }
+}
