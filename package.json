@@ -1,6 +1,6 @@
 {
   "name": "optica-azul",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Sitio web y panel de gerencia de Óptica Azul",
   "scripts": {
     "css": "tailwindcss -i src/input.css -o public/css/app.css --minify",
@@ -9,7 +9,9 @@
     "start": "node --disable-warning=ExperimentalWarning server.js",
     "dev": "node scripts/dev.mjs",
     "clave": "node --disable-warning=ExperimentalWarning scripts/set-password.js",
-    "tunel": "herramientas\\cloudflared.exe tunnel --no-autoupdate --url http://localhost:3000"
+    "tunel": "herramientas\\cloudflared.exe tunnel --no-autoupdate --url http://localhost:3000",
+    "respaldo": "node --disable-warning=ExperimentalWarning scripts/respaldo.js crear",
+    "empaquetar": "node --disable-warning=ExperimentalWarning scripts/empaquetar.js"
   },
   "author": "",
   "license": "ISC",

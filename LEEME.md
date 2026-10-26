@@ -53,6 +53,10 @@ El código que corre en el navegador siempre se puede ver; por eso **nunca hay c
 - `seed/` — modelos de ejemplo que se cargan si la base está vacía.
 - `data/` — base de datos y fotos subidas (no se sube a Git).
 
+## Usar tu computadora como servidor
+
+Doble clic en **«Óptica Azul»** del escritorio: enciende la página, abre el túnel y muestra la dirección pública. Para llevarla a otra PC usa `Preparar para otra PC.bat`. Detalles en [docs/LLEVAR-A-OTRA-PC.md](docs/LLEVAR-A-OTRA-PC.md).
+
 ## Monitoreo
 
 Ver [docs/MONITOREO.md](docs/MONITOREO.md): Sentry, alertas al celular y monitor de caídas.

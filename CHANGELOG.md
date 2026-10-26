@@ -1,5 +1,11 @@
 # Cambios
 
+## v1.2.0 — 2026-10-26
+
+- Lanzador con ventana para usar la computadora como servidor: enciende la página y el túnel, muestra y copia la dirección pública, reinicia lo que se caiga y evita la suspensión.
+- Instalador para otra computadora (Node.js, dependencias, compilación, cloudflared, acceso directo y encendido automático opcional).
+- Respaldo y restauración de datos, y paquete ZIP para llevar todo a otra PC.
+
 ## v1.1.0 — 2026-10-24
 
 - Base de datos SQLite (incluida en Node) en lugar del archivo JSON, con vista pública de solo lectura y migración automática de los datos anteriores.

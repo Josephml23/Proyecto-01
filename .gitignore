@@ -18,3 +18,7 @@ herramientas/
 .taste-skill/
 assets/
 *.log
+
+# Respaldos y paquetes para otra PC (contienen datos de la tienda)
+respaldos/
+entrega/
