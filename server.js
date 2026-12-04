@@ -198,6 +198,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (esApi) {
+      if (url.pathname === '/api/paquete' && (req.method === 'GET' || req.method === 'HEAD')) return servirPaquete(req, res);
       if (req.method !== 'GET' && req.method !== 'HEAD' && !seg.origenValido(req)) {
         return enviar(res, req, 403, { error: 'Origen no permitido' });
       }
@@ -214,7 +215,6 @@ const server = http.createServer(async (req, res) => {
         'X-Robots-Tag': 'noindex, nofollow',
       });
     }
-    if (url.pathname === '/api/paquete') return servirPaquete(req, res);
     const modelo = /^\/modelo\/([a-z0-9-]{1,40})\/?$/.exec(url.pathname);
     if (modelo) return servirModelo(req, res, modelo[1]);
     if (!(await servirEstatico(req, res, url.pathname))) {
