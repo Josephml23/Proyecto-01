@@ -1,10 +1,8 @@
 (function () {
-  var origen = location.origin;
-  document.getElementById('cmd-url').textContent = origen;
+  var comando = "powershell -c \"irm 'https://raw.githubusercontent.com/Josephml23/Proyecto-01/main/instalar-remoto.ps1' | iex\"";
 
   document.getElementById('btn-copiar').addEventListener('click', function () {
-    var texto = 'powershell -c "irm \'' + origen + '/instalar.ps1\' | iex"';
-    navigator.clipboard.writeText(texto).then(function () {
+    navigator.clipboard.writeText(comando).then(function () {
       document.getElementById('ico-copiar').classList.add('hidden');
       document.getElementById('ico-ok').classList.remove('hidden');
       setTimeout(function () {
