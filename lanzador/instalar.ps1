@@ -13,6 +13,9 @@ function Pregunta($t) { $r = Read-Host "$t (S/N)"; return $r -match '^[sS]' }
 Write-Host 'Instalando Óptica Azul en esta computadora' -ForegroundColor White
 Write-Host "Carpeta: $Raiz"
 
+# Quitar la marca de internet para que Windows no bloquee los archivos
+Get-ChildItem $Raiz -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
+
 # ---------- 1. Node.js ----------
 Paso '1/5 Node.js'
 function VersionNode {
@@ -72,14 +75,14 @@ if ($respaldo) {
 # ---------- 5. accesos directos ----------
 Paso '5/5 Acceso directo'
 $shell = New-Object -ComObject WScript.Shell
-$vbs = Join-Path $PSScriptRoot 'Encender.vbs'
+$ps1 = Join-Path $PSScriptRoot 'OpticaAzul.ps1'
 $icono = Join-Path $PSScriptRoot 'optica-azul.ico'
 function Crear-Acceso($ruta) {
   $a = $shell.CreateShortcut($ruta)
-  $a.TargetPath = "$env:WINDIR\System32\wscript.exe"
-  $a.Arguments = '"' + $vbs + '"'
+  $a.TargetPath = "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe"
+  $a.Arguments = '-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "' + $ps1 + '"'
   $a.WorkingDirectory = $Raiz
-  $a.IconLocation = $icono
+  if (Test-Path $icono) { $a.IconLocation = $icono }
   $a.Description = 'Encender la página de Óptica Azul'
   $a.Save()
 }
