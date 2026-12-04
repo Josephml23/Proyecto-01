@@ -227,7 +227,76 @@ $form.add_FormClosing({
   Apagar-Todo
 })
 
+# ---------- actualización automática desde GitHub ----------
+$RepoZip = 'https://github.com/Josephml23/Proyecto-01/archive/refs/heads/main.zip'
+$Preservar = @('data', 'herramientas', 'node_modules', 'respaldos', '.git', 'dist')
+
+function Actualizar-Proyecto {
+  $estado.Text = '● Buscando actualizaciones…'
+  $estado.ForeColor = [System.Drawing.Color]::DarkOrange
+  $form.Show()
+  [System.Windows.Forms.Application]::DoEvents()
+
+  try {
+    $zip = Join-Path $env:TEMP 'OpticaAzul-update.zip'
+    $tmp = Join-Path $env:TEMP 'OpticaAzul-update'
+
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    Invoke-WebRequest -UseBasicParsing -Uri $RepoZip -OutFile $zip -TimeoutSec 30
+
+    if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+    Expand-Archive -Path $zip -DestinationPath $tmp -Force
+    $origen = (Get-ChildItem $tmp | Select-Object -First 1).FullName
+
+    # Comparar package-lock.json para saber si hay que reinstalar dependencias
+    $lockActual = Join-Path $Raiz 'package-lock.json'
+    $lockNuevo = Join-Path $origen 'package-lock.json'
+    $necesitaNpm = $false
+    if ((Test-Path $lockActual) -and (Test-Path $lockNuevo)) {
+      $necesitaNpm = (Get-FileHash $lockActual -Algorithm MD5).Hash -ne (Get-FileHash $lockNuevo -Algorithm MD5).Hash
+    } elseif (Test-Path $lockNuevo) {
+      $necesitaNpm = $true
+    }
+
+    # Copiar archivos nuevos sin tocar datos, herramientas ni node_modules
+    $estado.Text = '● Aplicando actualizaciones…'
+    [System.Windows.Forms.Application]::DoEvents()
+    $archivos = Get-ChildItem $origen -Recurse -File
+    foreach ($f in $archivos) {
+      $relativo = $f.FullName.Substring($origen.Length + 1)
+      $carpetaRaiz = $relativo.Split('\')[0]
+      if ($Preservar -contains $carpetaRaiz) { continue }
+      $destino = Join-Path $Raiz $relativo
+      $dir = Split-Path $destino
+      if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+      Copy-Item $f.FullName $destino -Force
+    }
+
+    Remove-Item $zip -Force -ErrorAction SilentlyContinue
+    Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+
+    if ($necesitaNpm) {
+      $estado.Text = '● Instalando dependencias nuevas…'
+      [System.Windows.Forms.Application]::DoEvents()
+      & npm ci --include=dev --no-audit --no-fund 2>&1 | Out-Null
+    }
+
+    $estado.Text = '● Compilando la página…'
+    [System.Windows.Forms.Application]::DoEvents()
+    & npm run -s build 2>&1 | Out-Null
+
+  } catch {
+    # Sin internet o error: continuar con la versión actual
+  }
+}
+
 # ---------- arranque ----------
+Actualizar-Proyecto
+
+$estado.Text = '● Encendiendo…'
+$estado.ForeColor = [System.Drawing.Color]::DarkOrange
+[System.Windows.Forms.Application]::DoEvents()
+
 Iniciar-Servidor
 Start-Sleep -Milliseconds 800
 Iniciar-Tunel
