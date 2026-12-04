@@ -91,7 +91,7 @@ $fuente = New-Object System.Drawing.Font('Segoe UI', 10)
 
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'Óptica Azul — Servidor'
-$form.Size = New-Object System.Drawing.Size(520, 400)
+$form.Size = New-Object System.Drawing.Size(520, 450)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedSingle'
 $form.MaximizeBox = $false
@@ -150,10 +150,11 @@ $btnAbrir = Boton 'Abrir página' 182 182 148 $false
 $btnWhatsapp = Boton 'Enviar por WhatsApp' 338 182 148 $false
 $btnPanel = Boton 'Panel de gerencia' 26 230 228 $false
 $btnProgramador = Boton 'Panel del programador' 258 230 228 $false
+$btnInstalar = Boton 'Instalar en otra PC' 26 278 460 $false
 
 $btnApagar = New-Object System.Windows.Forms.Button
 $btnApagar.Text = 'Apagar la página'
-$btnApagar.Location = New-Object System.Drawing.Point(26, 282)
+$btnApagar.Location = New-Object System.Drawing.Point(26, 330)
 $btnApagar.Size = New-Object System.Drawing.Size(460, 40)
 $btnApagar.FlatStyle = 'Flat'
 $btnApagar.FlatAppearance.BorderSize = 0
@@ -166,7 +167,7 @@ $nota = New-Object System.Windows.Forms.Label
 $nota.Text = 'Mientras esta ventana esté abierta la página funciona. No apagues la PC.'
 $nota.ForeColor = [System.Drawing.Color]::DimGray
 $nota.Font = New-Object System.Drawing.Font('Segoe UI', 8.5)
-$nota.Location = New-Object System.Drawing.Point(26, 330)
+$nota.Location = New-Object System.Drawing.Point(26, 378)
 $nota.AutoSize = $true
 $form.Controls.Add($nota)
 
@@ -175,11 +176,12 @@ $btnAbrir.add_Click({ if ($script:url) { Start-Process $script:url } })
 $btnWhatsapp.add_Click({ if ($script:url) { Start-Process ('https://wa.me/?text=' + [uri]::EscapeDataString("Mira la página de Óptica Azul: $($script:url)")) } })
 $btnPanel.add_Click({ if ($script:url) { Start-Process "$($script:url)/admin" } })
 $btnProgramador.add_Click({ if ($script:url) { Start-Process "$($script:url)/programador" } })
+$btnInstalar.add_Click({ if ($script:url) { Start-Process "$($script:url)/instalar" } })
 
 function Mostrar-Url($u) {
   $script:url = $u
   $enlace.Text = $u
-  foreach ($b in @($btnCopiar, $btnAbrir, $btnWhatsapp, $btnPanel, $btnProgramador)) { $b.Enabled = [bool]$u }
+  foreach ($b in @($btnCopiar, $btnAbrir, $btnWhatsapp, $btnPanel, $btnProgramador, $btnInstalar)) { $b.Enabled = [bool]$u }
   $btnCopiar.Text = 'Copiar enlace'
   if ($u) {
     $estado.Text = '● Encendida y disponible en internet'

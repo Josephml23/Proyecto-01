@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalar Óptica Azul</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/icono.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-paper text-ink font-text antialiased">
+
+  <main class="min-h-screen flex items-center justify-center px-[var(--margen)] py-12">
+    <div class="w-full max-w-xl">
+
+      <div class="flex items-center gap-3 mb-2">
+        <img src="img/logo-optica-azul.png" alt="" width="48" height="48" class="shrink-0">
+        <h1 class="text-[var(--step-head)] font-semibold leading-tight tracking-tight">
+          Instalar Óptica Azul
+        </h1>
+      </div>
+      <p class="text-muted mb-8">
+        Instala la página y el lanzador en esta computadora. Solo necesitas Windows 10 u 11.
+      </p>
+
+      <!-- Opción 1: comando automático -->
+      <section class="mb-8">
+        <h2 class="font-medium text-[length:var(--step-lead)] mb-3">Instalación rápida</h2>
+        <p class="text-muted mb-3">
+          Abre <strong>PowerShell</strong> (clic derecho en el escritorio → «Abrir en Terminal»),
+          pega este comando y presiona Enter:
+        </p>
+        <div class="relative group">
+          <pre id="comando" class="bg-navy text-white rounded-xl px-5 py-4 pr-14 text-sm leading-relaxed overflow-x-auto select-all whitespace-pre-wrap break-all"><code>powershell -c "irm '<span id="cmd-url"></span>/instalar.ps1' | iex"</code></pre>
+          <button id="btn-copiar" type="button"
+                  class="absolute top-3 right-3 p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  aria-label="Copiar comando">
+            <svg id="ico-copiar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <svg id="ico-ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Opción 2: descarga manual -->
+      <section class="mb-8">
+        <h2 class="font-medium text-[length:var(--step-lead)] mb-3">O descarga manual</h2>
+        <ol class="list-decimal list-inside text-muted space-y-1 mb-4">
+          <li>Descarga el instalador (un archivo .zip)</li>
+          <li>Descomprímelo en una carpeta (por ejemplo <code class="bg-niebla-2 px-1.5 py-0.5 rounded text-ink text-sm">C:\OpticaAzul</code>)</li>
+          <li>Haz doble clic en <strong>Instalar Optica Azul.bat</strong></li>
+        </ol>
+        <a id="btn-descargar" href="/api/paquete" class="boton boton-principal inline-flex">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Descargar instalador
+        </a>
+      </section>
+
+      <!-- Qué hace -->
+      <details class="group">
+        <summary class="cursor-pointer font-medium text-muted hover:text-ink transition-colors">
+          ¿Qué instala exactamente?
+        </summary>
+        <div class="mt-3 text-muted space-y-1 text-[length:var(--step-small)]">
+          <p>El instalador revisa o instala <strong>Node.js</strong> (necesario para el servidor), descarga las dependencias,
+             compila la página, descarga <strong>cloudflared</strong> (el túnel que la hace accesible desde internet)
+             y crea un acceso directo «Óptica Azul» en el escritorio.</p>
+          <p>Los datos actuales (modelos, fotos y contraseñas) se incluyen en el paquete, así que la nueva computadora
+             arranca con todo lo que ya tienes.</p>
+        </div>
+      </details>
+
+      <p class="mt-10 text-muted text-[length:var(--step-small)]">
+        ¿Problemas? Escríbenos por WhatsApp o contacta al programador.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/instalar.js" defer></script>
+</body>
+</html>

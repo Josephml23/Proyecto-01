@@ -33,8 +33,9 @@ const PAGINAS = {
   '/programador': '/programador.html',
   '/privacidad': '/privacidad.html',
   '/cookies': '/cookies.html',
+  '/instalar': '/instalar.html',
 };
-const PRIVADAS = new Set(['/admin.html', '/programador.html']);
+const PRIVADAS = new Set(['/admin.html', '/programador.html', '/instalar.html']);
 
 function codificacion(req) {
   const ae = String(req.headers['accept-encoding'] || '');

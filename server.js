@@ -6,6 +6,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { execFile } = require('node:child_process');
 const cfg = require('./server/config');
 const db = require('./server/db');
 const seg = require('./server/seguridad');
@@ -51,6 +52,93 @@ function salud(req, res) {
     ok,
     version: cfg.VERSION.version,
     activoSegundos: Math.round((Date.now() - mon.INICIO) / 1000),
+  });
+}
+
+// ---------- instalación remota ----------
+const PAQUETE_ZIP = path.join(cfg.ROOT, 'entrega', 'OpticaAzul-para-otra-PC.zip');
+let construyendo = null;
+
+function construirPaquete() {
+  if (construyendo) return construyendo;
+  construyendo = new Promise((resolve, reject) => {
+    execFile(process.execPath, [
+      '--disable-warning=ExperimentalWarning',
+      path.join(cfg.ROOT, 'scripts', 'empaquetar.js'),
+    ], { cwd: cfg.ROOT, timeout: 180000 }, (err) => {
+      construyendo = null;
+      if (err) reject(err); else resolve();
+    });
+  });
+  return construyendo;
+}
+
+function scriptInstalador(origen) {
+  return [
+    '# Instalador remoto de Óptica Azul',
+    '# Descarga el paquete, lo extrae y ejecuta el instalador.',
+    '$ErrorActionPreference = "Stop"',
+    '',
+    '$origen = "' + origen.replace(/"/g, '`"') + '"',
+    '$carpeta = "C:\\OpticaAzul"',
+    '$zip = Join-Path $env:TEMP "OpticaAzul-instalador.zip"',
+    '',
+    'Write-Host ""',
+    'Write-Host "=== Instalador de Óptica Azul ===" -ForegroundColor Cyan',
+    'Write-Host "Se instalará en: $carpeta"',
+    'Write-Host ""',
+    '',
+    '# 1. Descargar',
+    'Write-Host "Descargando el paquete desde $origen …" -ForegroundColor Yellow',
+    '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12',
+    'Invoke-WebRequest -UseBasicParsing -Uri "$origen/api/paquete" -OutFile $zip',
+    '$mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)',
+    'Write-Host "Descargado: $mb MB" -ForegroundColor Green',
+    '',
+    '# 2. Extraer',
+    'Write-Host "Extrayendo en $carpeta …" -ForegroundColor Yellow',
+    'if (Test-Path $carpeta) {',
+    '  $r = Read-Host "Ya existe $carpeta. ¿Reemplazar? (S/N)"',
+    '  if ($r -notmatch "^[sS]") { Write-Host "Cancelado."; Remove-Item $zip -Force; Read-Host "Enter para cerrar"; exit }',
+    '  Remove-Item $carpeta -Recurse -Force',
+    '}',
+    'Expand-Archive -Path $zip -DestinationPath $env:TEMP\\OpticaAzul-tmp -Force',
+    '$extraido = Get-ChildItem $env:TEMP\\OpticaAzul-tmp | Select-Object -First 1',
+    'Move-Item $extraido.FullName $carpeta',
+    'Remove-Item $env:TEMP\\OpticaAzul-tmp -Recurse -Force -ErrorAction SilentlyContinue',
+    'Remove-Item $zip -Force',
+    'Write-Host "Extraído." -ForegroundColor Green',
+    '',
+    '# 3. Instalar',
+    'Write-Host ""',
+    'Write-Host "Ejecutando el instalador…" -ForegroundColor Yellow',
+    'Write-Host ""',
+    'Set-Location $carpeta',
+    '& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$carpeta\\lanzador\\instalar.ps1"',
+    '',
+  ].join('\r\n');
+}
+
+function servirPaquete(req, res) {
+  const servir = () => {
+    try {
+      const stat = fs.statSync(PAQUETE_ZIP);
+      res.writeHead(200, {
+        ...seg.ENCABEZADOS,
+        'Content-Type': 'application/zip',
+        'Content-Length': stat.size,
+        'Content-Disposition': 'attachment; filename="OpticaAzul-para-otra-PC.zip"',
+        'Cache-Control': 'no-store',
+      });
+      fs.createReadStream(PAQUETE_ZIP).pipe(res);
+    } catch (err) {
+      enviar(res, req, 500, { error: 'No se pudo preparar el paquete.' });
+    }
+  };
+
+  if (fs.existsSync(PAQUETE_ZIP)) return servir();
+  construirPaquete().then(servir).catch(() => {
+    enviar(res, req, 500, { error: 'Error al construir el paquete. Ejecuta «npm run empaquetar» en el servidor.' });
   });
 }
 
@@ -118,6 +206,15 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return enviar(res, req, 405, 'Método no permitido');
     if (url.pathname === '/salud') return salud(req, res);
+    if (url.pathname === '/instalar.ps1') {
+      const script = scriptInstalador(origenPublico(req));
+      return enviar(res, req, 200, script, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      });
+    }
+    if (url.pathname === '/api/paquete') return servirPaquete(req, res);
     const modelo = /^\/modelo\/([a-z0-9-]{1,40})\/?$/.exec(url.pathname);
     if (modelo) return servirModelo(req, res, modelo[1]);
     if (!(await servirEstatico(req, res, url.pathname))) {
