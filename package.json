@@ -9,6 +9,7 @@
     "start": "node --disable-warning=ExperimentalWarning server.js",
     "dev": "node scripts/dev.mjs",
     "clave": "node --disable-warning=ExperimentalWarning scripts/set-password.js",
+    "clave:turso": "node scripts/set-password-turso.js",
     "tunel": "herramientas\\cloudflared.exe tunnel --no-autoupdate --url http://localhost:3000",
     "respaldo": "node --disable-warning=ExperimentalWarning scripts/respaldo.js crear",
     "empaquetar": "node --disable-warning=ExperimentalWarning scripts/empaquetar.js"
