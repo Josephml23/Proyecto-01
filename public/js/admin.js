@@ -34,7 +34,7 @@
           mostrarCambio(true);
           throw new Error(data.error);
         }
-        if (!r.ok) throw new Error(data.error || 'Algo salió mal (' + r.status + ')');
+        if (!r.ok) throw new Error((typeof data.error === 'string' ? data.error : null) || 'Algo salió mal (' + r.status + ')');
         return data;
       });
     });
@@ -309,7 +309,7 @@
         return cargarLista(p.id);
       })
       .catch(function (err) {
-        error.textContent = err.message;
+        error.textContent = (err && err.message) ? err.message : String(err);
         boton.textContent = eraEdicion ? 'Guardar cambios' : 'Publicar modelo';
       })
       .finally(function () { boton.disabled = false; });

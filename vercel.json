@@ -16,7 +16,12 @@
     { "source": "/modelo/:id", "destination": "/api/modelo?id=:id" },
     { "source": "/salud", "destination": "/api/salud" },
     { "source": "/instalar.ps1", "destination": "/api/instalar-ps1" },
-    { "source": "/api/:path*", "destination": "/api/:path*" }
+    { "source": "/api/admin/:path*", "destination": "/api/[...path]" },
+    { "source": "/api/dev/:path*", "destination": "/api/[...path]" },
+    { "source": "/api/login", "destination": "/api/[...path]" },
+    { "source": "/api/logout", "destination": "/api/[...path]" },
+    { "source": "/api/productos", "destination": "/api/[...path]" },
+    { "source": "/api/errores", "destination": "/api/[...path]" }
   ],
   "headers": [
     {
