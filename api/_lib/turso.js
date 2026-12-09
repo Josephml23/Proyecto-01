@@ -28,8 +28,8 @@ async function uno(sql, args = []) {
 async function inicializarSchema() {
   const version = await uno('PRAGMA user_version');
   if (version && version.user_version >= 1) return;
-  await client().executeMultiple(`
-    CREATE TABLE IF NOT EXISTS productos (
+  await client().batch([
+    `CREATE TABLE IF NOT EXISTS productos (
       id TEXT PRIMARY KEY,
       nombre TEXT NOT NULL CHECK (length(nombre) BETWEEN 1 AND 80),
       marca TEXT NOT NULL CHECK (length(marca) BETWEEN 1 AND 60),
@@ -40,28 +40,27 @@ async function inicializarSchema() {
       imagenes TEXT NOT NULL DEFAULT '[]',
       creado TEXT NOT NULL,
       actualizado TEXT
-    );
-    CREATE VIEW IF NOT EXISTS productos_publicos AS
+    )`,
+    `CREATE VIEW IF NOT EXISTS productos_publicos AS
       SELECT id, nombre, marca, categoria, publico, descripcion, imagenes, creado
-      FROM productos WHERE visible = 1;
-    CREATE TABLE IF NOT EXISTS credenciales (
+      FROM productos WHERE visible = 1`,
+    `CREATE TABLE IF NOT EXISTS credenciales (
       rol TEXT PRIMARY KEY CHECK (rol IN ('admin','dev')),
       salt TEXT NOT NULL,
       hash TEXT NOT NULL,
       debe_cambiar INTEGER NOT NULL DEFAULT 0,
       actualizado TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS sesiones (
+    )`,
+    `CREATE TABLE IF NOT EXISTS sesiones (
       token_hash TEXT PRIMARY KEY,
       rol TEXT NOT NULL CHECK (rol IN ('admin','dev')),
       creada INTEGER NOT NULL,
       expira INTEGER NOT NULL,
       ip TEXT,
       agente TEXT
-    );
-    CREATE INDEX IF NOT EXISTS sesiones_expira ON sesiones (expira);
-    PRAGMA user_version = 1;
-  `);
+    )`,
+    `CREATE INDEX IF NOT EXISTS sesiones_expira ON sesiones (expira)`,
+  ]);
 }
 
 module.exports = { client, ejecutar, consultar, uno, inicializarSchema };
