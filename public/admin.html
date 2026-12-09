@@ -184,6 +184,25 @@
     </form>
   </dialog>
 
+  <dialog id="editor-foto" class="dialogo dialogo-editor" aria-labelledby="editor-titulo">
+    <h2 id="editor-titulo" class="admin-subtitulo">Ajustar imagen</h2>
+    <p class="admin-nota">Arrastra para mover y usa el control para acercar o alejar.</p>
+    <div id="editor-visor" class="editor-visor">
+      <img id="editor-img" alt="Vista previa" draggable="false">
+    </div>
+    <div class="editor-controles">
+      <label class="editor-zoom-label">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11.5" y1="11.5" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4.5" y1="7" x2="9.5" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="editor-zoom" type="range" min="100" max="300" value="100" step="1">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11.5" y1="11.5" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4.5" y1="7" x2="9.5" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="4.5" x2="7" y2="9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </label>
+    </div>
+    <div class="admin-form-acciones">
+      <button id="editor-aceptar" type="button" class="boton boton-principal">Aceptar</button>
+      <button id="editor-cancelar" type="button" class="boton-menu">Cancelar</button>
+    </div>
+  </dialog>
+
   <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
 </body>
 </html>

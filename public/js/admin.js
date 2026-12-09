@@ -201,6 +201,144 @@
     pintarFotos();
   }
 
+  // ---------- Editor de recorte ----------
+  var editorDialog = $('#editor-foto');
+  var editorImg = $('#editor-img');
+  var editorVisor = $('#editor-visor');
+  var editorZoom = $('#editor-zoom');
+  var editorResolve = null;
+  var editorState = { scale: 1, x: 0, y: 0, imgW: 0, imgH: 0, boxW: 0, boxH: 0, baseScale: 1 };
+  var dragState = null;
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+  function editorLimitar() {
+    var s = editorState;
+    var w = s.imgW * s.scale;
+    var h = s.imgH * s.scale;
+    s.x = clamp(s.x, s.boxW - w, 0);
+    s.y = clamp(s.y, s.boxH - h, 0);
+  }
+
+  function editorAplicar() {
+    var s = editorState;
+    editorImg.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px) scale(' + s.scale + ')';
+  }
+
+  function abrirEditor(bmp) {
+    return new Promise(function (resolve) {
+      editorResolve = resolve;
+      var visorRect = editorVisor.getBoundingClientRect();
+      var boxW = visorRect.width || 400;
+      var boxH = visorRect.height || 500;
+      var fitScale = Math.max(boxW / bmp.width, boxH / bmp.height);
+      editorImg.src = '';
+      var c = document.createElement('canvas');
+      c.width = bmp.width; c.height = bmp.height;
+      var cx = c.getContext('2d');
+      cx.fillStyle = '#fff';
+      cx.fillRect(0, 0, c.width, c.height);
+      cx.drawImage(bmp, 0, 0);
+      editorImg.src = c.toDataURL('image/jpeg', 0.92);
+      editorImg.style.width = bmp.width + 'px';
+      editorImg.style.height = bmp.height + 'px';
+      editorState = {
+        scale: fitScale, x: (boxW - bmp.width * fitScale) / 2, y: (boxH - bmp.height * fitScale) / 2,
+        imgW: bmp.width, imgH: bmp.height, boxW: boxW, boxH: boxH, baseScale: fitScale
+      };
+      editorZoom.min = 100;
+      editorZoom.max = 300;
+      editorZoom.value = 100;
+      editorAplicar();
+      editorDialog.showModal();
+      requestAnimationFrame(function () {
+        var rect = editorVisor.getBoundingClientRect();
+        if (rect.width !== boxW || rect.height !== boxH) {
+          boxW = rect.width; boxH = rect.height;
+          editorState.boxW = boxW; editorState.boxH = boxH;
+          editorState.x = (boxW - bmp.width * fitScale) / 2;
+          editorState.y = (boxH - bmp.height * fitScale) / 2;
+          editorLimitar();
+          editorAplicar();
+        }
+      });
+    });
+  }
+
+  editorZoom.addEventListener('input', function () {
+    var s = editorState;
+    var pct = parseInt(editorZoom.value, 10) / 100;
+    var maxScale = s.baseScale * 3;
+    var newScale = s.baseScale + (maxScale - s.baseScale) * (pct - 1) / 2;
+    var cx = s.boxW / 2;
+    var cy = s.boxH / 2;
+    s.x = cx - (cx - s.x) * (newScale / s.scale);
+    s.y = cy - (cy - s.y) * (newScale / s.scale);
+    s.scale = newScale;
+    editorLimitar();
+    editorAplicar();
+  });
+
+  editorVisor.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    editorVisor.setPointerCapture(e.pointerId);
+    dragState = { startX: e.clientX, startY: e.clientY, origX: editorState.x, origY: editorState.y };
+  });
+  editorVisor.addEventListener('pointermove', function (e) {
+    if (!dragState) return;
+    editorState.x = dragState.origX + (e.clientX - dragState.startX);
+    editorState.y = dragState.origY + (e.clientY - dragState.startY);
+    editorLimitar();
+    editorAplicar();
+  });
+  editorVisor.addEventListener('pointerup', function () { dragState = null; });
+  editorVisor.addEventListener('pointercancel', function () { dragState = null; });
+
+  editorVisor.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var s = editorState;
+    var delta = e.deltaY > 0 ? 0.95 : 1.05;
+    var newScale = clamp(s.scale * delta, s.baseScale, s.baseScale * 3);
+    s.x = e.offsetX - (e.offsetX - s.x) * (newScale / s.scale);
+    s.y = e.offsetY - (e.offsetY - s.y) * (newScale / s.scale);
+    s.scale = newScale;
+    editorLimitar();
+    editorAplicar();
+    var pct = 100 + ((s.scale - s.baseScale) / (s.baseScale * 3 - s.baseScale)) * 200;
+    editorZoom.value = Math.round(clamp(pct, 100, 300));
+  }, { passive: false });
+
+  function editorExportar() {
+    var s = editorState;
+    var outW = Math.min(MAX_LADO, Math.round(s.boxW));
+    var outH = Math.min(MAX_LADO, Math.round(s.boxH));
+    var ratio = outW / s.boxW;
+    var c = document.createElement('canvas');
+    c.width = outW; c.height = outH;
+    var cx = c.getContext('2d');
+    cx.fillStyle = '#fff';
+    cx.fillRect(0, 0, outW, outH);
+    var sx = -s.x / s.scale;
+    var sy = -s.y / s.scale;
+    var sw = s.boxW / s.scale;
+    var sh = s.boxH / s.scale;
+    cx.drawImage(editorImg, sx, sy, sw, sh, 0, 0, outW, outH);
+    return c.toDataURL('image/jpeg', 0.82);
+  }
+
+  $('#editor-aceptar').addEventListener('click', function () {
+    var url = editorExportar();
+    editorDialog.close();
+    if (editorResolve) { editorResolve(url); editorResolve = null; }
+  });
+  $('#editor-cancelar').addEventListener('click', function () {
+    editorDialog.close();
+    if (editorResolve) { editorResolve(null); editorResolve = null; }
+  });
+  editorDialog.addEventListener('cancel', function () {
+    if (editorResolve) { editorResolve(null); editorResolve = null; }
+  });
+
   function agregarArchivos(lista) {
     var archivos = Array.prototype.slice.call(lista || []);
     var libres = MAX_FOTOS - fotos.length;
@@ -208,14 +346,19 @@
     if (archivos.length > libres) avisar('Solo caben ' + MAX_FOTOS + ' fotos por modelo; se agregan las primeras ' + libres + '.', 'error');
     archivos = archivos.slice(0, libres);
     zonaAgregar.classList.add('cargando');
-    Promise.all(archivos.map(function (f) {
-      return prepararImagen(f).catch(function (err) { avisar(err.message, 'error'); return null; });
-    }))
-      .then(function (urls) {
-        urls.forEach(function (u) { if (u) fotos.push({ src: u }); });
-        pintarFotos();
-      })
-      .finally(function () { zonaAgregar.classList.remove('cargando'); });
+    var chain = Promise.resolve();
+    archivos.forEach(function (file) {
+      chain = chain.then(function () {
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { avisar('Usa una foto JPG, PNG o WebP.', 'error'); return; }
+        if (file.size > 20 * 1024 * 1024) { avisar('La foto pesa más de 20 MB.', 'error'); return; }
+        return createImageBitmap(file).then(function (bmp) {
+          return abrirEditor(bmp).then(function (url) {
+            if (url) { fotos.push({ src: url }); pintarFotos(); }
+          });
+        });
+      });
+    });
+    chain.finally(function () { zonaAgregar.classList.remove('cargando'); });
   }
 
   fotosInput.addEventListener('change', function () {
