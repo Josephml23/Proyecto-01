@@ -73,6 +73,7 @@ async function inicializarSchema() {
       creado TEXT NOT NULL
     )`,
   ]);
+  await ejecutar('PRAGMA user_version = 2');
   const cats = await consultar('SELECT COUNT(*) AS n FROM categorias');
   if (!cats[0] || cats[0].n === 0) {
     const ahora = new Date().toISOString();
