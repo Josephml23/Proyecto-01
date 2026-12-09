@@ -25,9 +25,11 @@ async function uno(sql, args = []) {
   return filas[0] || null;
 }
 
+let _schemaOk = false;
 async function inicializarSchema() {
-  const version = await uno('PRAGMA user_version');
-  if (version && version.user_version >= 2) return;
+  if (_schemaOk) return;
+  const tiene = await uno("SELECT name FROM sqlite_master WHERE type='table' AND name='categorias'");
+  if (tiene) { _schemaOk = true; return; }
   await client().batch([
     `CREATE TABLE IF NOT EXISTS productos (
       id TEXT PRIMARY KEY,
@@ -73,7 +75,6 @@ async function inicializarSchema() {
       creado TEXT NOT NULL
     )`,
   ]);
-  await ejecutar('PRAGMA user_version = 2');
   const cats = await consultar('SELECT COUNT(*) AS n FROM categorias');
   if (!cats[0] || cats[0].n === 0) {
     const ahora = new Date().toISOString();
@@ -84,6 +85,7 @@ async function inicializarSchema() {
       { sql: 'INSERT OR IGNORE INTO categorias (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', args: ['lectura', 'Lectura', 3, ahora] },
     ]);
   }
+  _schemaOk = true;
 }
 
 module.exports = { client, ejecutar, consultar, uno, inicializarSchema };
