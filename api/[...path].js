@@ -110,7 +110,7 @@ module.exports = async function handler(req, res) {
     // --- Público ---
     if (ruta === '/api/productos' && (m === 'GET' || m === 'HEAD')) {
       const filas = await consultar('SELECT * FROM productos_publicos ORDER BY creado DESC');
-      return enviar(res, 200, filas.map(fila), { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' });
+      return enviar(res, 200, filas.map(fila), { 'Cache-Control': 'no-store' });
     }
 
     if (ruta === '/api/errores' && m === 'POST') {
