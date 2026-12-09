@@ -76,27 +76,25 @@
         <p class="admin-nota" id="form-nota">Completa los datos y sube al menos una foto. Aparecerá en «Nuevos Ingresos» al publicar.</p>
 
         <form id="form-modelo" class="admin-form" novalidate>
+          <label class="campo">
+            <span>Nombre del modelo</span>
+            <input name="nombre" type="text" maxlength="80" required placeholder="Ej. Carey Rectangular…" autocomplete="off">
+          </label>
           <div class="admin-dos">
-            <label class="campo">
-              <span>Nombre del modelo</span>
-              <input name="nombre" type="text" maxlength="80" required placeholder="Ej. Carey Rectangular…" autocomplete="off">
-            </label>
             <label class="campo">
               <span>Marca</span>
-              <input name="marca" type="text" maxlength="60" required placeholder="Ej. Ray-Ban…" autocomplete="off">
+              <select name="marca" required>
+                <option value="">Elige una</option>
+              </select>
             </label>
-          </div>
-          <div class="admin-dos">
             <label class="campo">
               <span>Categoría</span>
               <select name="categoria" required>
                 <option value="">Elige una</option>
-                <option value="oftalmica">Montura oftálmica</option>
-                <option value="sol">Gafas de sol</option>
-                <option value="deportiva">Deportiva</option>
-                <option value="lectura">Lectura</option>
               </select>
             </label>
+          </div>
+          <div class="admin-dos">
             <label class="campo">
               <span>Para</span>
               <select name="publico">
@@ -151,6 +149,26 @@
           </div>
         </div>
         <ul id="lista" class="admin-lista" aria-live="polite"></ul>
+      </section>
+      <!-- Gestión de categorías y marcas -->
+      <section class="admin-panel" aria-labelledby="titulo-cats">
+        <h2 id="titulo-cats" class="admin-subtitulo">Categorías</h2>
+        <p class="admin-nota">Agrega, edita o elimina categorías. No se puede eliminar una que tenga modelos asignados.</p>
+        <form id="form-cat" class="admin-mini-form" novalidate>
+          <input id="cat-nombre" type="text" maxlength="60" required placeholder="Nueva categoría…" autocomplete="off">
+          <button type="submit" class="boton boton-principal boton-sm">Agregar</button>
+        </form>
+        <ul id="lista-cats" class="admin-lista-mini"></ul>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="titulo-marcas">
+        <h2 id="titulo-marcas" class="admin-subtitulo">Marcas</h2>
+        <p class="admin-nota">Agrega, edita o elimina marcas. No se puede eliminar una que tenga modelos asignados.</p>
+        <form id="form-marca" class="admin-mini-form" novalidate>
+          <input id="marca-nombre" type="text" maxlength="60" required placeholder="Nueva marca…" autocomplete="off">
+          <button type="submit" class="boton boton-principal boton-sm">Agregar</button>
+        </form>
+        <ul id="lista-marcas" class="admin-lista-mini"></ul>
       </section>
     </main>
   </div>

@@ -3,7 +3,6 @@ const { inicializarSchema, ejecutar, consultar, uno } = require('./_lib/turso');
 const seg = require('./_lib/seguridad');
 const img = require('./_lib/imagenes');
 
-const CATEGORIAS = ['oftalmica', 'sol', 'deportiva', 'lectura'];
 const PUBLICOS = ['unisex', 'mujer', 'hombre', 'infantil'];
 const MAX_FOTOS = 8;
 const MAX_BODY = 40 * 1024 * 1024;
@@ -110,7 +109,20 @@ module.exports = async function handler(req, res) {
     // --- Público ---
     if (ruta === '/api/productos' && (m === 'GET' || m === 'HEAD')) {
       const filas = await consultar('SELECT * FROM productos_publicos ORDER BY creado DESC');
-      return enviar(res, 200, filas.map(fila), { 'Cache-Control': 'no-store' });
+      const cats = await consultar('SELECT id, nombre FROM categorias ORDER BY orden, nombre');
+      const catMap = {};
+      cats.forEach(function (c) { catMap[c.id] = c.nombre; });
+      const resultado = filas.map(function (p) {
+        const r = fila(p);
+        r.categoriaNombre = catMap[r.categoria] || r.categoria;
+        return r;
+      });
+      return enviar(res, 200, resultado, { 'Cache-Control': 'no-store' });
+    }
+
+    if (ruta === '/api/categorias' && (m === 'GET' || m === 'HEAD')) {
+      const cats = await consultar('SELECT id, nombre FROM categorias ORDER BY orden, nombre');
+      return enviar(res, 200, cats, { 'Cache-Control': 'no-store' });
     }
 
     if (ruta === '/api/errores' && m === 'POST') {
@@ -134,6 +146,68 @@ module.exports = async function handler(req, res) {
       if (ruta === '/api/admin/clave' && m === 'POST') return cambiarClave(req, res, 'admin', sesion);
       if (debeCambiar) throw error(403, 'Cambia la contraseña inicial para continuar.', { debeCambiar: true });
 
+      // --- Categorías ---
+      if (ruta === '/api/admin/categorias' && m === 'GET') {
+        const filas2 = await consultar('SELECT * FROM categorias ORDER BY orden, nombre');
+        return enviar(res, 200, filas2);
+      }
+      if (ruta === '/api/admin/categorias' && m === 'POST') {
+        const body = await leerBody(req);
+        const nombre = texto(body.nombre, 'el nombre de la categoría', 60);
+        const id = nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || crypto.randomUUID().slice(0, 8);
+        const max = await uno('SELECT MAX(orden) AS m FROM categorias');
+        await ejecutar('INSERT INTO categorias (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', [id, nombre, (max?.m ?? -1) + 1, new Date().toISOString()]);
+        return enviar(res, 201, { id, nombre });
+      }
+      const cm = /^\/api\/admin\/categorias\/([a-z0-9-]{1,60})$/.exec(ruta);
+      if (cm) {
+        if (m === 'PATCH') {
+          const body = await leerBody(req);
+          const nombre = texto(body.nombre, 'el nombre de la categoría', 60);
+          await ejecutar('UPDATE categorias SET nombre = ? WHERE id = ?', [nombre, cm[1]]);
+          return enviar(res, 200, { id: cm[1], nombre });
+        }
+        if (m === 'DELETE') {
+          const enUso = await uno('SELECT COUNT(*) AS n FROM productos WHERE categoria = ?', [cm[1]]);
+          if (enUso?.n > 0) throw error(400, 'No se puede eliminar: hay ' + enUso.n + ' modelo(s) con esta categoría.');
+          await ejecutar('DELETE FROM categorias WHERE id = ?', [cm[1]]);
+          return enviar(res, 200, { ok: true });
+        }
+      }
+
+      // --- Marcas ---
+      if (ruta === '/api/admin/marcas' && m === 'GET') {
+        const filas3 = await consultar('SELECT * FROM marcas ORDER BY orden, nombre');
+        return enviar(res, 200, filas3);
+      }
+      if (ruta === '/api/admin/marcas' && m === 'POST') {
+        const body = await leerBody(req);
+        const nombre = texto(body.nombre, 'el nombre de la marca', 60);
+        const id = crypto.randomUUID().slice(0, 8);
+        const max = await uno('SELECT MAX(orden) AS m FROM marcas');
+        await ejecutar('INSERT INTO marcas (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', [id, nombre, (max?.m ?? -1) + 1, new Date().toISOString()]);
+        return enviar(res, 201, { id, nombre });
+      }
+      const mm = /^\/api\/admin\/marcas\/([a-z0-9-]{1,60})$/.exec(ruta);
+      if (mm) {
+        if (m === 'PATCH') {
+          const body = await leerBody(req);
+          const nombre = texto(body.nombre, 'el nombre de la marca', 60);
+          await ejecutar('UPDATE marcas SET nombre = ? WHERE id = ?', [nombre, mm[1]]);
+          return enviar(res, 200, { id: mm[1], nombre });
+        }
+        if (m === 'DELETE') {
+          const marcaRow = await uno('SELECT nombre FROM marcas WHERE id = ?', [mm[1]]);
+          if (marcaRow) {
+            const enUso = await uno('SELECT COUNT(*) AS n FROM productos WHERE marca = ?', [marcaRow.nombre]);
+            if (enUso?.n > 0) throw error(400, 'No se puede eliminar: hay ' + enUso.n + ' modelo(s) con esta marca.');
+          }
+          await ejecutar('DELETE FROM marcas WHERE id = ?', [mm[1]]);
+          return enviar(res, 200, { ok: true });
+        }
+      }
+
+      // --- Productos ---
       if (ruta === '/api/admin/productos' && m === 'GET') {
         const filas2 = await consultar('SELECT * FROM productos ORDER BY creado DESC');
         return enviar(res, 200, filas2.map(fila));
@@ -142,11 +216,12 @@ module.exports = async function handler(req, res) {
       if (ruta === '/api/admin/productos' && m === 'POST') {
         const body = await leerBody(req);
         const id = crypto.randomUUID().slice(0, 8);
+        const catValida = body.categoria ? await uno('SELECT id FROM categorias WHERE id = ?', [body.categoria]) : null;
         const nuevo = {
           id,
           nombre: texto(body.nombre, 'el nombre del modelo', 80),
           marca: texto(body.marca, 'la marca', 60),
-          categoria: CATEGORIAS.includes(body.categoria) ? body.categoria : null,
+          categoria: catValida ? body.categoria : null,
           publico: PUBLICOS.includes(body.publico) ? body.publico : 'unisex',
           descripcion: texto(body.descripcion, 'la descripción', 400, false),
           visible: body.visible !== false,
@@ -183,7 +258,8 @@ module.exports = async function handler(req, res) {
           if ('marca' in body) item.marca = texto(body.marca, 'la marca', 60);
           if ('descripcion' in body) item.descripcion = texto(body.descripcion, 'la descripción', 400, false);
           if ('categoria' in body) {
-            if (!CATEGORIAS.includes(body.categoria)) throw error(400, 'Categoría no válida');
+            const catOk = body.categoria ? await uno('SELECT id FROM categorias WHERE id = ?', [body.categoria]) : null;
+            if (!catOk) throw error(400, 'Categoría no válida');
             item.categoria = body.categoria;
           }
           if ('publico' in body && PUBLICOS.includes(body.publico)) item.publico = body.publico;

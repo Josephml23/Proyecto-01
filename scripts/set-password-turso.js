@@ -63,14 +63,14 @@ async function main() {
 
   // Asegurar que el schema existe
   const version = await db.execute('PRAGMA user_version');
-  if (!version.rows[0] || version.rows[0].user_version < 1) {
+  if (!version.rows[0] || version.rows[0].user_version < 2) {
     console.log('Inicializando schema...');
     await db.batch([
       `CREATE TABLE IF NOT EXISTS productos (
         id TEXT PRIMARY KEY,
         nombre TEXT NOT NULL CHECK (length(nombre) BETWEEN 1 AND 80),
         marca TEXT NOT NULL CHECK (length(marca) BETWEEN 1 AND 60),
-        categoria TEXT NOT NULL CHECK (categoria IN ('oftalmica','sol','deportiva','lectura')),
+        categoria TEXT NOT NULL CHECK (length(categoria) BETWEEN 1 AND 60),
         publico TEXT NOT NULL DEFAULT 'unisex' CHECK (publico IN ('unisex','mujer','hombre','infantil')),
         descripcion TEXT NOT NULL DEFAULT '' CHECK (length(descripcion) <= 400),
         visible INTEGER NOT NULL DEFAULT 1 CHECK (visible IN (0,1)),
@@ -97,6 +97,18 @@ async function main() {
         agente TEXT
       )`,
       `CREATE INDEX IF NOT EXISTS sesiones_expira ON sesiones (expira)`,
+      `CREATE TABLE IF NOT EXISTS categorias (
+        id TEXT PRIMARY KEY,
+        nombre TEXT NOT NULL UNIQUE CHECK (length(nombre) BETWEEN 1 AND 60),
+        orden INTEGER NOT NULL DEFAULT 0,
+        creado TEXT NOT NULL
+      )`,
+      `CREATE TABLE IF NOT EXISTS marcas (
+        id TEXT PRIMARY KEY,
+        nombre TEXT NOT NULL UNIQUE CHECK (length(nombre) BETWEEN 1 AND 60),
+        orden INTEGER NOT NULL DEFAULT 0,
+        creado TEXT NOT NULL
+      )`,
     ]);
   }
 

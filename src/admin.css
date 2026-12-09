@@ -123,6 +123,17 @@
   .dialogo[open] { animation: dialogo-entrar 220ms var(--ease-out); }
   .dialogo .admin-form-acciones { margin-top: 1.5rem; }
 
+  .admin-mini-form { display: flex; gap: 0.5rem; margin-top: 1rem; }
+  .admin-mini-form input { flex: 1; min-height: 42px; padding: 0.5rem 0.75rem; font: inherit; font-weight: 400; background: var(--color-niebla); border: 1.5px solid #cbd5e1; border-radius: 10px; color: var(--color-ink); }
+  .admin-mini-form input:focus { outline: none; border-color: var(--color-electrico); background: #fff; }
+  .boton-sm { padding: 0 1rem; font-size: var(--step-small); min-height: 42px; }
+  .admin-lista-mini { list-style: none; margin-top: 0.75rem; display: grid; gap: 0.25rem; }
+  .admin-mini-fila { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; background: var(--color-niebla); border-radius: 8px; }
+  .admin-mini-fila span { font-weight: 500; }
+  .admin-mini-acciones { display: flex; gap: 0.25rem; }
+  .accion-sm { min-height: 32px; padding: 0 0.65rem; font-size: 0.8rem; }
+  .admin-mini-vacio { padding: 1rem 0; color: var(--color-muted); font-size: var(--step-small); }
+
   .avisos { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 0; z-index: 100; display: grid; gap: 0.5rem; width: min(92vw, 26rem); pointer-events: none; }
   .aviso {
     background: var(--color-navy); color: #fff; padding: 0.85rem 1.1rem; border-radius: 12px;

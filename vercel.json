@@ -21,7 +21,8 @@
     { "source": "/api/login", "destination": "/api/[...path]" },
     { "source": "/api/logout", "destination": "/api/[...path]" },
     { "source": "/api/productos", "destination": "/api/[...path]" },
-    { "source": "/api/errores", "destination": "/api/[...path]" }
+    { "source": "/api/errores", "destination": "/api/[...path]" },
+    { "source": "/api/categorias", "destination": "/api/[...path]" }
   ],
   "headers": [
     {

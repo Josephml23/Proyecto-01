@@ -27,13 +27,13 @@ async function uno(sql, args = []) {
 
 async function inicializarSchema() {
   const version = await uno('PRAGMA user_version');
-  if (version && version.user_version >= 1) return;
+  if (version && version.user_version >= 2) return;
   await client().batch([
     `CREATE TABLE IF NOT EXISTS productos (
       id TEXT PRIMARY KEY,
       nombre TEXT NOT NULL CHECK (length(nombre) BETWEEN 1 AND 80),
       marca TEXT NOT NULL CHECK (length(marca) BETWEEN 1 AND 60),
-      categoria TEXT NOT NULL CHECK (categoria IN ('oftalmica','sol','deportiva','lectura')),
+      categoria TEXT NOT NULL CHECK (length(categoria) BETWEEN 1 AND 60),
       publico TEXT NOT NULL DEFAULT 'unisex' CHECK (publico IN ('unisex','mujer','hombre','infantil')),
       descripcion TEXT NOT NULL DEFAULT '' CHECK (length(descripcion) <= 400),
       visible INTEGER NOT NULL DEFAULT 1 CHECK (visible IN (0,1)),
@@ -60,7 +60,29 @@ async function inicializarSchema() {
       agente TEXT
     )`,
     `CREATE INDEX IF NOT EXISTS sesiones_expira ON sesiones (expira)`,
+    `CREATE TABLE IF NOT EXISTS categorias (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL UNIQUE CHECK (length(nombre) BETWEEN 1 AND 60),
+      orden INTEGER NOT NULL DEFAULT 0,
+      creado TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS marcas (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL UNIQUE CHECK (length(nombre) BETWEEN 1 AND 60),
+      orden INTEGER NOT NULL DEFAULT 0,
+      creado TEXT NOT NULL
+    )`,
   ]);
+  const cats = await consultar('SELECT COUNT(*) AS n FROM categorias');
+  if (!cats[0] || cats[0].n === 0) {
+    const ahora = new Date().toISOString();
+    await client().batch([
+      { sql: 'INSERT OR IGNORE INTO categorias (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', args: ['oftalmica', 'Montura oftálmica', 0, ahora] },
+      { sql: 'INSERT OR IGNORE INTO categorias (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', args: ['sol', 'Gafas de sol', 1, ahora] },
+      { sql: 'INSERT OR IGNORE INTO categorias (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', args: ['deportiva', 'Deportiva', 2, ahora] },
+      { sql: 'INSERT OR IGNORE INTO categorias (id, nombre, orden, creado) VALUES (?, ?, ?, ?)', args: ['lectura', 'Lectura', 3, ahora] },
+    ]);
+  }
 }
 
 module.exports = { client, ejecutar, consultar, uno, inicializarSchema };

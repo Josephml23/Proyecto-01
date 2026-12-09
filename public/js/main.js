@@ -4,12 +4,7 @@
   var cfg = window.OA_CONFIG || {};
   var root = document.documentElement;
 
-  var NOMBRES_CATEGORIA = {
-    oftalmica: 'Montura oftálmica',
-    sol: 'Gafas de sol',
-    deportiva: 'Deportiva',
-    lectura: 'Lectura',
-  };
+  var NOMBRES_CATEGORIA = {};
   var NOMBRES_PUBLICO = { unisex: 'Unisex', mujer: 'Mujer', hombre: 'Hombre', infantil: 'Niños' };
 
   function enlaceWa(mensaje) {
@@ -213,7 +208,7 @@
   }
 
   function tipoDe(p) {
-    return [NOMBRES_CATEGORIA[p.categoria], NOMBRES_PUBLICO[p.publico]].filter(Boolean).join(' · ');
+    return [p.categoriaNombre || NOMBRES_CATEGORIA[p.categoria] || p.categoria, NOMBRES_PUBLICO[p.publico]].filter(Boolean).join(' · ');
   }
 
   // ---------- Ficha de producto ----------

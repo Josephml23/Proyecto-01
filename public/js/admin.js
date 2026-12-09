@@ -1,8 +1,9 @@
 // Óptica Azul — panel de gerencia: acceso, carga de modelos con
 // arrastrar y soltar, y gestión del catálogo (foto, ocultar, eliminar).
 (function () {
-  var NOMBRES_CATEGORIA = { oftalmica: 'Montura oftálmica', sol: 'Gafas de sol', deportiva: 'Deportiva', lectura: 'Lectura' };
   var NOMBRES_PUBLICO = { unisex: 'Unisex', mujer: 'Mujer', hombre: 'Hombre', infantil: 'Niños' };
+  var categorias = [];
+  var marcas = [];
   var MAX_LADO = 1200;
 
   var $ = function (sel, el) { return (el || document).querySelector(sel); };
@@ -64,6 +65,8 @@
     vistaLogin.hidden = true;
     vistaClave.hidden = true;
     vistaPanel.hidden = false;
+    cargarCategorias();
+    cargarMarcas();
     cargarLista();
   }
 
@@ -252,8 +255,9 @@
     limpiarFormulario();
     editando = p;
     form.elements.nombre.value = p.nombre;
-    form.elements.marca.value = p.marca;
-    form.elements.categoria.value = p.categoria;
+    var marcaMatch = marcas.find(function (m) { return m.nombre === p.marca; });
+    form.elements.marca.value = marcaMatch ? marcaMatch.id : '';
+    form.elements.categoria.value = p.categoria || '';
     form.elements.publico.value = p.publico || 'unisex';
     form.elements.descripcion.value = p.descripcion || '';
     form.elements.visible.checked = p.visible;
@@ -275,9 +279,10 @@
     var error = $('#form-error');
     error.textContent = '';
     var el = form.elements;
+    var marcaSel = marcas.find(function (m) { return m.id === el.marca.value; });
     var datos = {
       nombre: el.nombre.value.trim(),
-      marca: el.marca.value.trim(),
+      marca: marcaSel ? marcaSel.nombre : '',
       categoria: el.categoria.value,
       publico: el.publico.value,
       descripcion: el.descripcion.value.trim(),
@@ -353,7 +358,8 @@
     nombre.textContent = p.nombre;
     var meta = document.createElement('p');
     meta.className = 'admin-fila-meta';
-    meta.textContent = [p.marca, NOMBRES_CATEGORIA[p.categoria], NOMBRES_PUBLICO[p.publico], p.imagenes.length + (p.imagenes.length === 1 ? ' foto' : ' fotos')].filter(Boolean).join(' · ');
+    var catObj = categorias.find(function (c) { return c.id === p.categoria; });
+    meta.textContent = [p.marca, catObj ? catObj.nombre : p.categoria, NOMBRES_PUBLICO[p.publico], p.imagenes.length + (p.imagenes.length === 1 ? ' foto' : ' fotos')].filter(Boolean).join(' · ');
     info.append(nombre, meta);
     li.appendChild(info);
 
@@ -456,6 +462,99 @@
         .catch(function (err) { avisar(err.message, 'error'); });
     });
   }
+
+  // ---------- Categorías ----------
+  function llenarSelect(sel, items, placeholder) {
+    var val = sel.value;
+    sel.textContent = '';
+    var opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = placeholder || 'Elige una';
+    sel.appendChild(opt);
+    items.forEach(function (item) {
+      var o = document.createElement('option');
+      o.value = item.id;
+      o.textContent = item.nombre;
+      sel.appendChild(o);
+    });
+    sel.value = val;
+  }
+
+  function cargarCategorias() {
+    return api('/api/admin/categorias').then(function (data) {
+      categorias = data;
+      llenarSelect(form.elements.categoria, categorias, 'Elige una');
+      pintarMiniLista('cats', categorias, '/api/admin/categorias/', cargarCategorias);
+    });
+  }
+
+  function cargarMarcas() {
+    return api('/api/admin/marcas').then(function (data) {
+      marcas = data;
+      llenarSelect(form.elements.marca, marcas, 'Elige una');
+      pintarMiniLista('marcas', marcas, '/api/admin/marcas/', cargarMarcas);
+    });
+  }
+
+  function pintarMiniLista(tipo, items, urlBase, recargar) {
+    var ul = $('#lista-' + tipo);
+    ul.textContent = '';
+    if (!items.length) {
+      var vacio = document.createElement('li');
+      vacio.className = 'admin-mini-vacio';
+      vacio.textContent = 'No hay ninguna todavía.';
+      ul.appendChild(vacio);
+      return;
+    }
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'admin-mini-fila';
+      var span = document.createElement('span');
+      span.textContent = item.nombre;
+      li.appendChild(span);
+      var acciones = document.createElement('div');
+      acciones.className = 'admin-mini-acciones';
+      var editarBtn = boton('Editar', 'accion accion-sm');
+      editarBtn.addEventListener('click', function () {
+        var nuevo = prompt('Nuevo nombre:', item.nombre);
+        if (nuevo && nuevo.trim() && nuevo.trim() !== item.nombre) {
+          api(urlBase + item.id, { method: 'PATCH', body: { nombre: nuevo.trim() } })
+            .then(function () { avisar('Nombre actualizado.'); recargar(); if (productos.length) cargarLista(); })
+            .catch(function (err) { avisar(err.message, 'error'); });
+        }
+      });
+      var eliminarBtn = boton('Eliminar', 'accion accion-peligro accion-sm');
+      eliminarBtn.addEventListener('click', function () {
+        if (!confirm('¿Eliminar «' + item.nombre + '»?')) return;
+        api(urlBase + item.id, { method: 'DELETE' })
+          .then(function () { avisar('«' + item.nombre + '» eliminada.'); recargar(); })
+          .catch(function (err) { avisar(err.message, 'error'); });
+      });
+      acciones.append(editarBtn, eliminarBtn);
+      li.appendChild(acciones);
+      ul.appendChild(li);
+    });
+  }
+
+  $('#form-cat').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('#cat-nombre');
+    var nombre = input.value.trim();
+    if (!nombre) return;
+    api('/api/admin/categorias', { method: 'POST', body: { nombre: nombre } })
+      .then(function () { input.value = ''; avisar('Categoría agregada.'); cargarCategorias(); })
+      .catch(function (err) { avisar(err.message, 'error'); });
+  });
+
+  $('#form-marca').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('#marca-nombre');
+    var nombre = input.value.trim();
+    if (!nombre) return;
+    api('/api/admin/marcas', { method: 'POST', body: { nombre: nombre } })
+      .then(function () { input.value = ''; avisar('Marca agregada.'); cargarMarcas(); })
+      .catch(function (err) { avisar(err.message, 'error'); });
+  });
 
   // ---------- Inicio ----------
   api('/api/admin/sesion').then(entrar).catch(mostrarLogin);
