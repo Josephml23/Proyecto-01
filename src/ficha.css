@@ -38,7 +38,7 @@
   @media (min-width: 900px) { .ficha-galeria { padding-right: 0; padding-bottom: 1rem; } }
   .ficha-foto { position: relative; overflow: hidden; background: var(--color-niebla-2); min-height: 0; aspect-ratio: 4 / 5; touch-action: pan-y; }
   @media (min-width: 900px) { .ficha-foto { aspect-ratio: auto; } }
-  .ficha-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .ficha-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ficha-foto-btn {
     position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; border-radius: 999px;
     display: grid; place-items: center; background: rgb(255 255 255 / 0.92); color: var(--color-navy);

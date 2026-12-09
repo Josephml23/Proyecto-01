@@ -228,11 +228,6 @@
   function abrirEditor(bmp) {
     return new Promise(function (resolve) {
       editorResolve = resolve;
-      var visorRect = editorVisor.getBoundingClientRect();
-      var boxW = visorRect.width || 400;
-      var boxH = visorRect.height || 500;
-      var fitScale = Math.max(boxW / bmp.width, boxH / bmp.height);
-      editorImg.src = '';
       var c = document.createElement('canvas');
       c.width = bmp.width; c.height = bmp.height;
       var cx = c.getContext('2d');
@@ -242,25 +237,23 @@
       editorImg.src = c.toDataURL('image/jpeg', 0.92);
       editorImg.style.width = bmp.width + 'px';
       editorImg.style.height = bmp.height + 'px';
-      editorState = {
-        scale: fitScale, x: (boxW - bmp.width * fitScale) / 2, y: (boxH - bmp.height * fitScale) / 2,
-        imgW: bmp.width, imgH: bmp.height, boxW: boxW, boxH: boxH, baseScale: fitScale
-      };
-      editorZoom.min = 100;
-      editorZoom.max = 300;
+      editorImg.style.transform = 'scale(0)';
       editorZoom.value = 100;
-      editorAplicar();
       editorDialog.showModal();
       requestAnimationFrame(function () {
         var rect = editorVisor.getBoundingClientRect();
-        if (rect.width !== boxW || rect.height !== boxH) {
-          boxW = rect.width; boxH = rect.height;
-          editorState.boxW = boxW; editorState.boxH = boxH;
-          editorState.x = (boxW - bmp.width * fitScale) / 2;
-          editorState.y = (boxH - bmp.height * fitScale) / 2;
-          editorLimitar();
-          editorAplicar();
-        }
+        var boxW = rect.width;
+        var boxH = rect.height;
+        var fitScale = Math.max(boxW / bmp.width, boxH / bmp.height);
+        editorState = {
+          scale: fitScale,
+          x: (boxW - bmp.width * fitScale) / 2,
+          y: (boxH - bmp.height * fitScale) / 2,
+          imgW: bmp.width, imgH: bmp.height,
+          boxW: boxW, boxH: boxH, baseScale: fitScale
+        };
+        editorLimitar();
+        editorAplicar();
       });
     });
   }

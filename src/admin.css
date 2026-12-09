@@ -122,7 +122,7 @@
   .dialogo-editor { width: min(92vw, 36rem); }
   .editor-visor {
     position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; margin-top: 1rem;
-    background: #f1f5f9; border-radius: 8px; cursor: grab; touch-action: none; user-select: none;
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; cursor: grab; touch-action: none; user-select: none;
   }
   .editor-visor:active { cursor: grabbing; }
   .editor-visor img { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; pointer-events: none; max-width: none; }
